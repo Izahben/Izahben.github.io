@@ -62,7 +62,7 @@ NAV = [("index.html", "Home"), ("projects.html", "Projects"), ("achievements.htm
 if HAS_CONTACT:
     NAV.append(("contact.html", "Contact"))
 
-FAV = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111'/%3E"
+FAV = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b3b2e'/%3E"
        "%3Ctext x='16' y='22' font-family='Arial' font-size='18' font-weight='700' text-anchor='middle' fill='%23fff'%3E" + NAME[0] + "%3C/text%3E%3C/svg%3E")
 
 def page(fname, title, desc, body, depth=0, active=None, extra_head=""):
@@ -76,6 +76,8 @@ def page(fname, title, desc, body, depth=0, active=None, extra_head=""):
                f'<meta property="og:url" content="{base}/{fname}">')
         if (ROOT / "assets/img/og.jpg").exists():
             seo += f'<meta property="og:image" content="{base}/assets/img/og.jpg">'
+    body = re.sub(r'^<section class="(wrap[^"]*)">\s*(<h1>.*?</h1>\s*<p class="lead">.*?</p>)',
+                  r'<div class="pcb phead"><div class="\1">\2</div></div><section class="\1">', body, count=1, flags=re.S)
     demo_js = f'<script src="{p}assets/js/demos.js?v={VER}" defer></script>' if 'class="demo"' in body else ""
     foot = "".join(f'<a href="{p}{h}">{t}</a>' for h, t in NAV)
     full_title = f"{title} | {NAME}" if title != NAME else f"{NAME} | {SITE['tagline']}"
@@ -89,10 +91,11 @@ def page(fname, title, desc, body, depth=0, active=None, extra_head=""):
 <meta property="og:title" content="{escape(full_title, quote=True)}">
 <meta property="og:description" content="{escape(desc, quote=True)}">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#111111">
+<meta name="theme-color" content="#0b3b2e">
 <link rel="icon" href="{FAV}">
 {seo}{extra_head}
 <script>try{{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}}catch(e){{}}</script>
+<link rel="preload" href="{p}assets/fonts/saira.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{p}assets/css/style.css?v={VER}">
 <script src="{p}assets/js/main.js?v={VER}" defer></script>{demo_js}
 </head>
@@ -109,7 +112,7 @@ def page(fname, title, desc, body, depth=0, active=None, extra_head=""):
 <main id="main">
 {body}
 </main>
-<footer class="foot">
+<footer class="foot pcb">
   <div class="wrap">
     <nav aria-label="Footer">{foot}</nav>
     <p>© <span id="yr">2026</span> {escape(NAME)}. {escape(SITE['tagline'])}.</p>
@@ -153,21 +156,51 @@ DEMO_KOBAI = """<div class="demo" id="demo-kobai">
   <p class="tech">Drag the sticks, or use your arrow keys. Pull the right stick down to climb. This is a simplified demo and the servo angles are examples.</p>
 </div>"""
 DEMO_CSI = """<div class="demo" id="demo-csi">
-  <div class="demo-bar"><label class="chip-btn"><input type="checkbox"> Put a person in the room</label>
-    <label class="rng">Move them <input type="range" min="0" max="100" value="45"></label><strong class="c-out" aria-live="polite"></strong></div>
-  <canvas role="img" aria-label="A router sending Wi-Fi to an ESP32, with bars showing how the signal changes when a person is present"></canvas>
-  <p class="tech">The dashed line is the empty room. The bars are the live signal. This is a simplified illustration with made-up signal values.</p>
+  <div class="demo-bar"><button class="chip-btn c-add">Add a person</button><button class="chip-btn c-sub">Remove one</button><button class="chip-btn c-walk">Stand still</button></div>
+  <canvas role="img" aria-label="A room seen from above. Wi-Fi waves travel from a router to an ESP32 and bounce off the people inside"></canvas>
+  <dl class="read"><div class="wide"><dt>SafeSpace says</dt><dd class="c-out"></dd></div><div><dt>Signal change</dt><dd class="c-d"></dd></div><div><dt>People you added</dt><dd class="c-n"></dd></div></dl>
+  <p class="demo-say" aria-live="polite"></p>
+  <p class="tech">Tap the floor to add a person, or drag someone around. The dashed line is the empty room. This is a simplified illustration with made-up signal values. The real project tells you whether someone is there, not how many people.</p>
+</div>"""
+DEMO_SIGHT = """<div class="demo" id="demo-sight">
+  <div class="demo-bar"><span class="demo-lab">The driver is</span><button class="chip-btn" data-m="awake">Awake</button><button class="chip-btn" data-m="tired">Getting tired</button><button class="chip-btn" data-m="asleep">Falling asleep</button></div>
+  <canvas role="img" aria-label="A driver seen by a camera on the dashboard, with dots marking the eyes, mouth and face"></canvas>
+  <div class="level"><span>Sleepiness level</span><strong class="s-num"></strong><div class="meter"><i></i></div></div>
+  <dl class="read"><div><dt>Eyes</dt><dd class="s-eye"></dd></div><div><dt>Yawning</dt><dd class="s-yawn"></dd></div><div><dt>ESP32</dt><dd class="s-esp"></dd></div></dl>
+  <p class="demo-say" aria-live="polite"></p>
+  <div class="demo-bar"><label class="opt"><input type="checkbox" class="s-dots" checked> Show face points</label><label class="opt"><input type="checkbox" class="s-snd"> Warning sound</label></div>
+  <p class="tech">The mark on the bar is where the warning starts. This is a simplified simulation with a cartoon driver and example numbers, not the real AI model.</p>
 </div>"""
 DEMOS = {"devla-robot": ("Drive it yourself", "Add red and green pillars and watch the robot react. It passes red on the right and green on the left.", DEMO_DEVLA),
          "kobai": ("Try the controls", "These work like the two joysticks on the phone page.", DEMO_KOBAI),
-         "safespace-csi": ("See the idea", "Put someone in the room and watch the signal change.", DEMO_CSI)}
+         "safespace-csi": ("Put people in the room", "Add people, move them around and watch how they change the Wi-Fi signal.", DEMO_CSI),
+         "safesight-ai": ("Test the driver", "Choose how sleepy the driver is and see when the car reacts.", DEMO_SIGHT)}
 
 # ---------------- Home ----------------
+def board(photo):
+    """The circuit board on the Home page: a chip wired to six projects."""
+    names = {p["slug"]: p for p in PROJ["projects"]}
+    spots = [(52, 52, "M178 158H128L92 122V52"), (52, 200, "M178 200H52"), (52, 348, "M178 242H128L92 278V348"),
+             (408, 52, "M282 158H332L368 122V52"), (408, 200, "M282 200H408"), (408, 348, "M282 242H332L368 278V348")]
+    traces = nodes = ""
+    for k, (slug, (x, y, path)) in enumerate(zip(SITE["board"], spots)):
+        pr = names[slug]
+        path = path.replace("V52", f"V52H{x}").replace("V348", f"V348H{x}")
+        traces += f'<path class="tr" d="{path}"/><path class="pulse" pathLength="100" style="animation-delay:-{k * 0.7:.1f}s" d="{path}"/>'
+        nodes += (f'<a href="projects/{slug}.html"><rect class="hit" x="{x-52}" y="{y-34}" width="104" height="88" rx="8"/><circle class="pad" cx="{x}" cy="{y}" r="29"/>'
+                  f'<svg x="{x-16}" y="{y-16}" width="32" height="32" viewBox="0 0 24 24" class="bi">{ICONS[pr["icon"]]}</svg>'
+                  f'<text x="{x}" y="{y+48}">{escape(pr["name"])}</text></a>')
+    pins = "".join(f'<rect class="pin" x="{168 + i * 18 + 6}" y="{y}" width="8" height="12"/>' for i in range(7) for y in (130, 258))
+    pins += "".join(f'<rect class="pin" x="{x}" y="{154 + i * 14}" width="12" height="7"/>' for i in range(7) for x in (160, 288))
+    inner = (f'<image href="assets/img/{photo}" x="176" y="146" width="108" height="108" preserveAspectRatio="xMidYMid slice"/>' if photo else
+             f'<circle cx="184" cy="154" r="4" class="dot"/><text class="chipname" x="230" y="205">{escape(NAME)}</text>')
+    return f'<svg class="board" viewBox="-14 0 488 410" role="group" aria-label="A circuit board linking to my projects">{traces}{pins}<rect class="chip" x="170" y="140" width="120" height="120" rx="6"/>{inner}{nodes}</svg>'
+
 def home():
     photo = ""
     pf = find_files("img", "profile")
     if pf:
-        photo = f'<img class="portrait" src="assets/img/{pf[0]}" alt="Portrait of {escape(NAME)}" width="360" height="360">'
+        photo = pf[0]
     else:
         WARN.append("no assets/img/profile.jpg: Home page shows no photo")
     chips = "".join(f"<li>{escape(c)}</li>" for c in SITE["chips"])
@@ -175,8 +208,13 @@ def home():
     btns = btn("projects.html", "See my projects", "primary") + btn("achievements.html", "See my achievements")
     if HAS_CONTACT:
         btns += btn("contact.html", "Contact me")
+    tabs = panels = ""
+    for slug, label, text in SITE["demos"]:
+        tabs += f'<button role="tab" id="t-{slug}" aria-controls="p-{slug}">{escape(label)}</button>'
+        panels += (f'<div role="tabpanel" id="p-{slug}" aria-labelledby="t-{slug}"><p>{escape(text)} '
+                   f'<a href="projects/{slug}.html">How the real one works</a></p>{DEMOS[slug][2]}</div>')
     featured = "".join(card(p) for p in PROJ["projects"] if p["slug"] in SITE["featured"])
-    body = f"""<section class="hero wrap{' has-photo' if photo else ''}">
+    body = f"""<section class="pcb"><div class="wrap hero">
   <div class="hero-text">
     <p class="eyebrow">Hello, I am</p>
     <h1>{escape(NAME)}</h1>
@@ -185,12 +223,12 @@ def home():
     <ul class="chips" aria-label="Highlights">{chips}</ul>
     <div class="actions">{btns}</div>
   </div>
-  {photo}
-</section>
+  {board(photo)}
+</div></section>
 <section class="wrap block">
-  <h2>Try my robot</h2>
-  <p class="lead">DEVLA drives itself around a track. Drop red and green pillars in its way: it passes red on the right and green on the left. <a href="projects/devla-robot.html">How the real one works</a></p>
-  {DEMO_DEVLA}
+  <h2>Try my projects</h2>
+  <div class="tabs" role="tablist" aria-label="Project demos" hidden>{tabs}</div>
+  {panels}
 </section>
 <section class="wrap block">
   <h2>Start with these projects</h2>
@@ -212,8 +250,8 @@ def card(pr):
     st = pr["status"].lower().replace(" ", "-")
     find = plain(" ".join([pr["name"], pr["badge"], pr["oneliner"], pr["status"], *pr["tech"], *pr["cats"]])).lower()
     demo = '<span class="has-demo">Interactive demo</span>' if pr["slug"] in DEMOS else ""
-    return f"""<a class="card" href="projects/{pr['slug']}.html" data-cats="{' '.join(pr['cats'])}" data-find="{escape(find, quote=True)}">
-  <div class="card-top">{icon(pr['icon'], 'ico big')}<span class="status s-{st}">{escape(pr['status'])}</span></div>
+    return f"""<a class="card k-{pr['cats'][0].lower()}" href="projects/{pr['slug']}.html" data-cats="{' '.join(pr['cats'])}" data-find="{escape(find, quote=True)}">
+  <div class="card-top"><span class="tile">{icon(pr['icon'], 'ico')}</span><span class="status s-{st}">{escape(pr['status'])}</span></div>
   <h3>{escape(pr['name'])}</h3>
   {badge}
   <p>{rich(pr['oneliner'])}</p>
@@ -274,12 +312,14 @@ def projects():
             dt, dd, dh = DEMOS[pr["slug"]]
             demo = f"<section><h2>{dt}</h2><p>{dd}</p>{dh}</section>"
         cats = "".join(f'<a class="pill" href="../projects.html?type={c}">{c}</a>' for c in pr["cats"])
-        body = f"""<article class="wrap narrow proj">
+        body = f"""<div class="pcb phead"><div class="wrap narrow">
   <p class="crumb"><a href="../projects.html">← All projects</a></p>
   <div class="proj-head">{icon(pr['icon'], 'ico huge')}<div>
     <h1>{escape(pr['name'])}</h1>
     <p><span class="status s-{st}">{escape(pr['status'])}</span> {badge}</p></div></div>
   <p class="pills">{cats}</p>
+</div></div>
+<article class="wrap narrow proj">
   <section><h2>In one sentence</h2><p class="big">{rich(pr['oneliner'])}</p></section>
   <section><h2>The problem</h2><p>{rich(pr['problem'])}</p></section>
   <section><h2>How it works</h2><ol class="steps">{steps}</ol></section>

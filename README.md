@@ -34,3 +34,5 @@ Compress images first (WebP or JPG, under 200 KB each).
 ## Interactive parts
 - Demos live in `assets/js/demos.js`. `DEMOS` in `build.py` says which project page shows which demo.
 - `featured` in `data/site.json` picks the projects shown on the Home page.
+- `demos` picks the Home page demo tabs, and `board` picks the six projects wired to the chip.
+- A photo at `assets/img/profile.jpg` appears inside the chip.

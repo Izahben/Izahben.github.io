@@ -8,12 +8,13 @@
 <meta property="og:title" content="AI on a tiny chip | Izahben">
 <meta property="og:description" content="Small AI models running directly on an ESP32, with no internet or cloud.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#111111">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='18' font-weight='700' text-anchor='middle' fill='%23fff'%3EI%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#0b3b2e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b3b2e'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='18' font-weight='700' text-anchor='middle' fill='%23fff'%3EI%3C/text%3E%3C/svg%3E">
 <link rel="canonical" href="https://izahben.github.io/projects/on-device-ai.html"><meta property="og:url" content="https://izahben.github.io/projects/on-device-ai.html">
 <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="../assets/css/style.css?v=775ac558">
-<script src="../assets/js/main.js?v=775ac558" defer></script>
+<link rel="preload" href="../assets/fonts/saira.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/style.css?v=af2e47af">
+<script src="../assets/js/main.js?v=af2e47af" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -26,12 +27,14 @@
   </div>
 </header>
 <main id="main">
-<article class="wrap narrow proj">
+<div class="pcb phead"><div class="wrap narrow">
   <p class="crumb"><a href="../projects.html">← All projects</a></p>
   <div class="proj-head"><svg class="ico huge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></svg><div>
     <h1>AI on a tiny chip</h1>
     <p><span class="status s-completed">Completed</span> </p></div></div>
   <p class="pills"><a class="pill" href="../projects.html?type=AI">AI</a><a class="pill" href="../projects.html?type=IoT">IoT</a></p>
+</div></div>
+<article class="wrap narrow proj">
   <section><h2>In one sentence</h2><p class="big">Small AI models running directly on an ESP32, with no internet or cloud.</p></section>
   <section><h2>The problem</h2><p>Most AI needs a powerful computer or an internet connection. Many real places, such as farms, vehicles and rural schools, have neither. <span class="term" tabindex="0" role="button" data-def="AI that runs directly on the small chip, with no internet or cloud needed.">On-device AI</span> works anywhere.</p></section>
   <section><h2>How it works</h2><ol class="steps"><li><h3>Train a small model</h3><p>Models are trained on a computer using tools such as <span class="term" tabindex="0" role="button" data-def="A service for training small AI models that can run on tiny chips.">Edge Impulse</span> and then shrunk to fit a tiny chip.</p></li><li><h3>Run it on the chip</h3><p>The model runs on an <span class="term" tabindex="0" role="button" data-def="An ESP32 chip bundled with a small camera.">ESP32-CAM</span> and analyses camera frames by itself.</p></li><li><h3>Stream and detect</h3><p>One build streams live video using <span class="term" tabindex="0" role="button" data-def="A simple way of streaming live video as a quick series of pictures.">MJPEG</span> while detecting humans in the frame.</p></li></ol></section>
@@ -44,7 +47,7 @@
   <nav class="pn" aria-label="More projects"><a href="rfid-voice-lock.html">← RFID Voice Lock</a><a href="../projects.html">All projects</a><a href="gps-student-tracker.html">Student GPS Belt Tracker →</a></nav>
 </article>
 </main>
-<footer class="foot">
+<footer class="foot pcb">
   <div class="wrap">
     <nav aria-label="Footer"><a href="../index.html">Home</a><a href="../projects.html">Projects</a><a href="../achievements.html">Achievements</a><a href="../certificates.html">Certificates</a><a href="../learning.html">Learning</a><a href="../contact.html">Contact</a></nav>
     <p>© <span id="yr">2026</span> Izahben. Embedded systems and robotics engineer from Nigeria.</p>

@@ -12,6 +12,8 @@
       if (now && !seen) { seen = true; last = performance.now(); requestAnimationFrame(f); } else seen = now;
     }).observe(box);
   }
+  // Calls fn when the canvas changes width, including when its tab is opened.
+  function resized(cv, fn) { var w = cv.clientWidth; new ResizeObserver(function () { if (cv.clientWidth && cv.clientWidth !== w) { w = cv.clientWidth; fn(); } }).observe(cv); }
   function fit(cv, w, h) {
     var r = Math.min(2, devicePixelRatio || 1);
     cv.width = w * r; cv.height = h * r; cv.style.height = h + "px";
@@ -101,7 +103,7 @@
     function dot(x, y, r, f) { c.beginPath(); c.arc(x, y, r, 0, 7); c.fillStyle = f; c.fill(); }
     function rr(g, r) { c.beginPath(); c.roundRect(W / 2 - hw - g, H / 2 - hh - g, 2 * (hw + g), 2 * (hh + g), r); }
     function draw() {
-      var ac = css("--accent"), fg = css("--fg"), p = at(u * L, off), g = goal();
+      var ac = css("--beam"), fg = css("--fg"), p = at(u * L, off), g = goal();
       c.clearRect(0, 0, W, H);
       rr(TW / 2, R + TW / 2); c.fillStyle = css("--card"); c.fill(); c.strokeStyle = fg; c.lineWidth = 4; c.stroke();
       rr(-TW / 2, Math.max(4, R - TW / 2)); c.fillStyle = css("--soft"); c.fill(); c.stroke();
@@ -123,7 +125,7 @@
       q(".v-l").textContent = rays[1]; q(".v-r").textContent = rays[2]; q(".v-f").textContent = rays[0] >= 260 ? "clear" : rays[0];
     }
     layout(); label(); draw();
-    addEventListener("resize", function () { if (cv.clientWidth !== W) { layout(); draw(); } });
+    resized(cv, function () { layout(); draw(); });
     var tick = 0;
     loop(box, function (dt) {
       if (running && !done) {
@@ -170,32 +172,185 @@
     if (!calm) loop(kb, function (dt) { prop += v.thr * 1400 * dt; pr.setAttribute("transform", "rotate(" + prop % 360 + ")"); });
   })();
 
-  /* ---------- SafeSpace: Wi-Fi fingerprint ---------- */
+  /* ---------- SafeSpace: people in a Wi-Fi room ---------- */
   var cs = d.getElementById("demo-csi");
   if (cs) (function () {
-    var cv = cs.querySelector("canvas"), on = cs.querySelector("[type=checkbox]"), pos = cs.querySelector("[type=range]"), out = cs.querySelector(".c-out"), W, c, t = 0, k = 0, H = 250;
-    function layout() { W = cv.clientWidth; c = fit(cv, W, H); }
-    function draw() {
-      var ac = css("--accent"), fg = css("--fg"), mu = css("--muted"), x0 = 34, x1 = W - 34, y = 62, px = x0 + 34 + (x1 - x0 - 68) * pos.value / 100, i;
-      c.clearRect(0, 0, W, H);
-      for (i = 0; i < 5; i++) { c.beginPath(); c.arc(x0, y, 26 + ((t * 40 + i * 46) % 230), -.5, .5); c.globalAlpha = .45 * (1 - ((t * 40 + i * 46) % 230) / 230); c.strokeStyle = ac; c.lineWidth = 2; c.stroke(); }
-      c.globalAlpha = 1; c.fillStyle = fg; c.beginPath(); c.roundRect(x0 - 16, y - 10, 32, 20, 4); c.fill(); c.fillStyle = ac; c.beginPath(); c.roundRect(x1 - 14, y - 14, 28, 28, 4); c.fill();
-      c.fillStyle = mu; c.font = "600 13px system-ui,sans-serif"; c.textAlign = "center"; c.fillText("Router", x0, y + 32); c.fillText("ESP32", x1, y + 34);
-      if (on.checked) { c.fillStyle = fg; c.beginPath(); c.arc(px, y - 22, 9, 0, 7); c.fill(); c.beginPath(); c.roundRect(px - 11, y - 10, 22, 36, 9); c.fill(); }
-      c.textAlign = "left"; c.fillStyle = mu; c.fillText("Signal fingerprint", 6, 126);
-      var n = 32, bw = (W - 12) / n, ph = pos.value / 100 * 9;
-      for (i = 0; i < n; i++) {
-        var base = 52 + 16 * Math.sin(i * .42) + 1.5 * Math.sin(t * 5 + i * 2.1), e = k * (24 * Math.sin(i * .9 + ph + t * 1.6) + 9 * Math.sin(i * 2.3 - t * 2.4)), h = clamp(base + e, 5, 108);
-        c.fillStyle = ac; c.fillRect(6 + i * bw + 1, H - 4 - h, bw - 2, h);
+    var cv = cs.querySelector("canvas"), say = cs.querySelector(".demo-say"), W = 0, H, RH, c, t = 0, amt = [], drag = null, walk = !calm, was = null;
+    var N = 40, bars = [], ppl = [], TOP = ["#d9480f", "#7048e8", "#0b5fff", "#c2255c", "#0a7a4f"];
+    for (var i = 0; i < N; i++) amt.push(0);
+    function tx() { return { x: 30, y: RH / 2 }; } function rx() { return { x: W - 30, y: RH / 2 }; }
+    function layout() { W = cv.clientWidth; if (!W) return; RH = W < 560 ? 250 : 300; H = RH + 118; c = fit(cv, W, H); }
+    function add(fx, fy) {
+      if (ppl.length >= 5) return say.textContent = "Five people is the limit in this small room.";
+      var used = ppl.map(function (p) { return p.col; }), col = TOP.filter(function (k) { return used.indexOf(k) < 0; })[0];
+      ppl.push({ x: fx, y: fy, a: Math.random() * 6.3, gx: fx, gy: fy, wait: 1, step: 0, col: col }); note(); draw(0);
+    }
+    function note() {
+      var on = ppl.length > 0, o = cs.querySelector(".c-out"); o.textContent = on ? "Someone is here" : "Room is empty"; o.classList.toggle("hit", on);
+      cs.querySelector(".c-n").textContent = ppl.length;
+      cs.querySelector(".c-sub").disabled = !on;
+      if (on !== was) say.textContent = on ? "The signal no longer matches the empty room, so the ESP32 knows someone is there." : "The bars match the dashed line, so the room is empty. Tap the floor to add a person.";
+      was = on;
+    }
+    // How strongly a person disturbs the signal: most when they stand near the straight line between router and ESP32.
+    function pull(p) { return 0.35 + 0.65 * Math.exp(-Math.pow((p.y - .5) * 3.2, 2)); }
+    function person(p) {
+      var x = p.x * W, y = p.y * RH, s = Math.sin(p.step) * 5; c.save(); c.translate(x, y); c.rotate(p.a);
+      c.fillStyle = css("--fg"); c.beginPath(); c.ellipse(s, -6, 7, 4, 0, 0, 7); c.ellipse(-s, 6, 7, 4, 0, 0, 7); c.fill();
+      c.fillStyle = p.col; c.beginPath(); c.roundRect(-8, -16, 16, 32, 8); c.fill();
+      c.fillStyle = "#8a5a3c"; c.beginPath(); c.arc(1, 0, 8.5, 0, 7); c.fill(); c.fillStyle = "#1d1512"; c.beginPath(); c.arc(-1, 0, 8, 1, 5.3); c.fill(); c.restore();
+      if (drag === p) { c.strokeStyle = css("--fg"); c.lineWidth = 2; c.beginPath(); c.arc(x, y, 23, 0, 7); c.stroke(); }
+    }
+    function draw(dt) {
+      if (!W) return;
+      var be = css("--beam"), fg = css("--fg"), mu = css("--muted"), li = css("--line"), A = tx(), B = rx(), j, k;
+      c.clearRect(0, 0, W, H); c.save(); c.beginPath(); c.roundRect(2, 2, W - 4, RH - 4, 10); c.fillStyle = css("--card"); c.fill(); c.clip();
+      c.strokeStyle = li; c.lineWidth = 1; for (j = 34; j < W; j += 34) { c.beginPath(); c.moveTo(j, 0); c.lineTo(j, RH); c.stroke(); } for (j = 34; j < RH; j += 34) { c.beginPath(); c.moveTo(0, j); c.lineTo(W, j); c.stroke(); }
+      c.fillStyle = li; c.beginPath(); c.roundRect(W * .3, 12, W * .24, 36, 8); c.roundRect(W * .62, RH - 58, W * .16, 42, 6); c.fill();
+      c.fillStyle = mu; c.font = "600 12px system-ui,sans-serif"; c.textAlign = "center"; c.fillText("Sofa", W * .42, 34); c.fillText("Table", W * .7, RH - 33);
+      var far = W * 1.05, gap = 62;
+      c.lineWidth = 2; c.strokeStyle = be;
+      for (k = (t * 95) % gap; k < far; k += gap) { c.globalAlpha = .42 * (1 - k / far); c.beginPath(); c.arc(A.x, A.y, k, -1.5, 1.5); c.stroke(); }
+      ppl.forEach(function (p) {
+        var x = p.x * W, y = p.y * RH, r = Math.hypot(x - A.x, y - A.y), q = ((t * 95 - r) % gap + gap) % gap;
+        c.strokeStyle = p.col; c.globalAlpha = .9 * pull(p); c.setLineDash([5, 6]); c.lineDashOffset = -t * 60; c.beginPath(); c.moveTo(A.x, A.y); c.lineTo(x, y); c.lineTo(B.x, B.y); c.stroke(); c.setLineDash([]);
+        c.globalAlpha = .6 * (1 - q / gap); c.beginPath(); c.arc(x, y, 14 + q * .8, 0, 7); c.stroke();
+      });
+      c.globalAlpha = 1; ppl.forEach(person);
+      c.fillStyle = fg; c.beginPath(); c.roundRect(A.x - 16, A.y - 24, 22, 48, 5); c.fill(); c.fillStyle = "#3ddc84"; c.beginPath(); c.arc(A.x - 5, A.y - 13, 3, 0, 7); c.fill();
+      c.fillStyle = "#0b3b2e"; c.beginPath(); c.roundRect(B.x - 8, B.y - 24, 26, 48, 4); c.fill(); c.fillStyle = "#c9cfcc"; c.fillRect(B.x - 3, B.y - 18, 16, 20); c.fillStyle = "#f2b84b"; for (j = 0; j < 5; j++) c.fillRect(B.x - 8, B.y - 20 + j * 9, 3, 4);
+      c.fillStyle = fg; c.textAlign = "left"; c.fillText("Router", 10, A.y + 42); c.textAlign = "right"; c.fillText("ESP32", W - 10, B.y + 42); c.restore();
+      c.beginPath(); c.roundRect(2, 2, W - 4, RH - 4, 10); c.strokeStyle = fg; c.lineWidth = 4; c.stroke();
+      c.font = "600 13px system-ui,sans-serif"; c.fillStyle = mu; c.textAlign = "left"; c.fillText("Signal the ESP32 receives", 4, RH + 20);
+      var bw = (W - 4) / N, diff = 0; c.fillStyle = be;
+      for (j = 0; j < N; j++) {
+        var e = 0; ppl.forEach(function (p) { e += pull(p) * Math.sin(j * (.35 + p.x * .9) + p.x * 21 + p.y * 15); });
+        e = clamp(e, -1.6, 1.6) * 21; amt[j] += (e - amt[j]) * (dt ? Math.min(1, dt * 7) : 1); diff += Math.abs(amt[j]);
+        var h = clamp(base(j) + amt[j] + (calm ? 0 : Math.sin(t * 6 + j * 2.1)), 4, 82); c.fillRect(2 + j * bw + 1, H - 2 - h, bw - 2, h);
       }
-      c.beginPath(); for (i = 0; i < n; i++) c.lineTo(6 + (i + .5) * bw, H - 4 - (52 + 16 * Math.sin(i * .42))); c.strokeStyle = fg; c.lineWidth = 2; c.setLineDash([5, 4]); c.stroke(); c.setLineDash([]);
+      c.beginPath(); for (j = 0; j < N; j++) c.lineTo(2 + (j + .5) * bw, H - 2 - base(j)); c.strokeStyle = fg; c.lineWidth = 2; c.setLineDash([5, 4]); c.stroke(); c.setLineDash([]);
+      diff /= N; cs.querySelector(".c-d").textContent = diff < 2 ? "None" : diff < 11 ? "Small" : diff < 18 ? "Medium" : "Large";
     }
-    function upd() {
-      pos.disabled = !on.checked; if (calm) k = on.checked ? 1 : 0;
-      out.textContent = on.checked ? "Person detected" : "Room is empty"; out.classList.toggle("hit", on.checked); draw();
+    function base(j) { return 42 + 12 * Math.sin(j * .36); }
+    function spot(e) { var r = cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
+    function hit(m) { return ppl.filter(function (p) { return Math.hypot(p.x * W - m.x, p.y * RH - m.y) < 24; }).pop(); }
+    function lim(v, a) { return clamp(v, a, 1 - a); }
+    cv.addEventListener("touchstart", function (e) { if (hit(spot(e.touches[0]))) e.preventDefault(); }, { passive: false }); // drag a person without scrolling the page
+    cv.addEventListener("pointerdown", function (e) { drag = hit(spot(e)) || null; if (drag) { cv.setPointerCapture(e.pointerId); draw(0); } });
+    cv.addEventListener("pointermove", function (e) { var m = spot(e); if (drag) { drag.x = drag.gx = lim(m.x / W, .1); drag.y = drag.gy = lim(m.y / RH, .09); drag.wait = 2; if (calm) draw(0); } else cv.style.cursor = hit(m) ? "grab" : m.y < RH ? "copy" : "default"; });
+    var moved = false;
+    cv.addEventListener("pointerup", function () { moved = !!drag; drag = null; draw(0); }); cv.addEventListener("pointercancel", function () { drag = null; });
+    cv.addEventListener("click", function (e) { var m = spot(e); if (!moved && m.y < RH && !hit(m)) add(lim(m.x / W, .1), lim(m.y / RH, .09)); moved = false; });
+    cs.querySelector(".c-add").addEventListener("click", function () { add(.2 + Math.random() * .6, .25 + Math.random() * .5); });
+    cs.querySelector(".c-sub").addEventListener("click", function () { ppl.pop(); note(); draw(0); });
+    var wb = cs.querySelector(".c-walk"); function wl() { wb.textContent = walk ? "Stand still" : "Walk around"; } wl();
+    wb.hidden = calm; wb.addEventListener("click", function () { walk = !walk; wl(); });
+    layout(); note(); draw(0); resized(cv, function () { layout(); draw(0); });
+    if (!calm) loop(cv, function (dt) {
+      t += dt;
+      ppl.forEach(function (p) {
+        if (!walk || p === drag) return;
+        var dx = (p.gx - p.x) * W, dy = (p.gy - p.y) * RH, k = Math.hypot(dx, dy);
+        if (k < 4) { p.wait -= dt; if (p.wait < 0) { p.gx = .14 + Math.random() * .72; p.gy = .22 + Math.random() * .54; p.wait = .6 + Math.random() * 2; } return; }
+        var g = Math.atan2(dy, dx) - p.a; p.a += Math.atan2(Math.sin(g), Math.cos(g)) * Math.min(1, dt * 7);
+        p.x += dx / k * 42 * dt / W; p.y += dy / k * 42 * dt / RH; p.step += dt * 9;
+      });
+      draw(dt);
+    });
+  })();
+
+  /* ---------- SafeSight: sleepy driver ---------- */
+  var ss = d.getElementById("demo-sight");
+  if (ss) (function () {
+    var cv = ss.querySelector("canvas"), say = ss.querySelector(".demo-say"), W = 0, H, c, t = 0, mode = "awake", open = 1, yawn = 0, score = 0, alarm = false, clock = 0, snd = false, ac = null, beep = 0, dots = true;
+    var INFO = { awake: "Eyes open, with quick blinks. Blinking alone never sets off the warning.", tired: "Slow blinks and yawns. Watch the sleepiness level climb.", asleep: "Eyes closed. The warning starts within about two seconds." };
+    function layout() { W = cv.clientWidth; if (!W) return; H = W < 560 ? 300 : 360; c = fit(cv, W, H); }
+    function tone() {
+      if (!snd || !ac) return; var o = ac.createOscillator(), g = ac.createGain(); o.type = "square"; o.frequency.value = 880; g.gain.value = .05; o.connect(g); g.connect(ac.destination); o.start(); o.stop(ac.currentTime + .18);
     }
-    layout(); on.addEventListener("change", upd); pos.addEventListener("input", upd); upd();
-    addEventListener("resize", function () { if (cv.clientWidth !== W) { layout(); draw(); } });
-    if (!calm) loop(cs, function (dt) { t += dt; k += ((on.checked ? 1 : 0) - k) * Math.min(1, dt * 4); draw(); });
+    function sim(dt) {
+      t += dt; clock += dt; var eye = 1, mo = 0;
+      if (mode === "awake") eye = clock % 3.1 < .16 ? 0 : 1;
+      if (mode === "tired") { var k = clock % 9; mo = k > 5.2 && k < 7.4 ? 1 : 0; eye = mo ? .3 : clock % 2.6 < .95 ? 0 : .55; }
+      if (mode === "asleep") eye = 0;
+      open += (eye - open) * Math.min(1, dt * (mode === "awake" ? 26 : 9)); yawn += (mo - yawn) * Math.min(1, dt * 4);
+      score = clamp(score + dt * (open < .22 ? 38 : yawn > .5 ? 12 : mode === "awake" ? -30 : -6), 0, 100);
+      if (alarm) { beep -= dt; if (beep <= 0) { beep = .6; tone(); } }
+    }
+    function judge() {
+      var a = alarm ? score > 25 : score >= 70;
+      if (a !== alarm) { alarm = a; beep = 0; say.textContent = a ? "Warning on. The ESP32 is telling the driver to wake up." : INFO[mode]; }
+    }
+    function blob(x, y, w, h, r, f) { c.beginPath(); c.roundRect(x, y, w, h, r); c.fillStyle = f; c.fill(); }
+    function draw() {
+      if (!W) return;
+      var S = H / 360, cx = W / 2, i, pulse = alarm ? .5 + .5 * Math.sin(t * 6) : 0, nod = clamp((score - 30) / 70, 0, 1) * (mode === "awake" ? .3 : 1);
+      c.clearRect(0, 0, W, H); c.save(); c.beginPath(); c.roundRect(0, 0, W, H, 10); c.clip();
+      blob(0, 0, W, H, 0, "#20262b");
+      // rear window with the road moving away
+      c.save(); c.beginPath(); c.roundRect(W * .06, 26 * S, W * .88, 150 * S, 26 * S); c.clip();
+      blob(0, 0, W, 110 * S, 0, "#f6b26b"); blob(0, 60 * S, W, 50 * S, 0, "#fbd19b"); blob(0, 108 * S, W, 90 * S, 0, "#4d6b45");
+      c.fillStyle = "#5a6067"; c.beginPath(); c.moveTo(cx - 14 * S, 108 * S); c.lineTo(cx + 14 * S, 108 * S); c.lineTo(cx + W * .5, 200 * S); c.lineTo(cx - W * .5, 200 * S); c.fill();
+      for (i = 0; i < 7; i++) { var z = 1 - ((i / 7 + t * .22) % 1), y = (108 + 85 * z * z) * S, sx = 30 * S + W * .56 * z * z, hh = (8 + 70 * z * z) * S; [-1, 1].forEach(function (m) { c.fillStyle = "#2f4a2c"; c.beginPath(); c.ellipse(cx + m * sx, y - hh * .5, hh * .32, hh * .5, 0, 0, 7); c.fill(); }); }
+      c.restore();
+      blob(cx - 92 * S, 40 * S, 184 * S, 150 * S, 34 * S, "#3a434b"); blob(cx - 122 * S, 170 * S, 244 * S, 260 * S, 44 * S, "#323a41");
+      // body and belt
+      blob(cx - 112 * S, 262 * S, 224 * S, 150 * S, 52 * S, "#0a7a4f"); c.strokeStyle = "#14181b"; c.lineWidth = 15 * S; c.beginPath(); c.moveTo(cx + 74 * S, 262 * S); c.lineTo(cx - 60 * S, 372 * S); c.stroke();
+      // head
+      c.save(); c.translate(cx, 262 * S); c.rotate(nod * .16); c.translate(0, nod * 16 * S); c.scale(S, S);
+      blob(-24, -36, 48, 50, 16, "#6f452c"); c.fillStyle = "#7d4f34"; c.beginPath(); c.ellipse(-66, -92, 11, 17, 0, 0, 7); c.ellipse(66, -92, 11, 17, 0, 0, 7); c.fill();
+      c.fillStyle = "#8a5a3c"; c.beginPath(); c.ellipse(0, -92, 64, 80 + yawn * 5, 0, 0, 7); c.fill();
+      c.fillStyle = "#1d1512"; c.beginPath(); c.ellipse(0, -110, 66, 70, 0, Math.PI, 0); c.quadraticCurveTo(48, -146, 0, -148); c.quadraticCurveTo(-48, -146, -66, -110); c.fill();
+      [-27, 27].forEach(function (x) {
+        c.save(); c.beginPath(); c.ellipse(x, -96, 16, Math.max(.8, 10 * open), 0, 0, 7); c.fillStyle = "#fff"; c.fill(); c.clip(); c.fillStyle = "#1d1512"; c.beginPath(); c.arc(x, -95, 7, 0, 7); c.fill(); c.restore();
+        c.strokeStyle = "#1d1512"; c.lineWidth = 3; c.lineCap = "round"; c.beginPath(); c.ellipse(x, -96, 16, Math.max(.8, 10 * open), 0, Math.PI, 0, open < .15); c.stroke();
+        c.lineWidth = 5; c.beginPath(); c.moveTo(x - 15, -117 + (1 - open) * 4); c.quadraticCurveTo(x, -124 + (1 - open) * 4, x + 15, -117 + (1 - open) * 4); c.stroke();
+      });
+      c.strokeStyle = "#6f452c"; c.lineWidth = 4; c.beginPath(); c.moveTo(0, -90); c.lineTo(-7, -66); c.lineTo(6, -64); c.stroke();
+      c.fillStyle = "#4a1f1c"; c.beginPath(); c.ellipse(0, -42, 20 - yawn * 4, 3 + yawn * 17, 0, 0, 7); c.fill();
+      if (dots) {
+        var P = [], col = alarm ? "#ff6b5e" : "#3df0c0"; for (i = 0; i < 18; i++) { var a = i / 18 * 6.283; P.push([Math.sin(a) * 60, -92 + Math.cos(a) * (76 + yawn * 5)]); }
+        [-27, 27].forEach(function (x) { for (i = 0; i < 8; i++) { var a = i / 8 * 6.283; P.push([x + Math.cos(a) * 18, -96 + Math.sin(a) * Math.max(1, 12 * open)]); } });
+        for (i = 0; i < 8; i++) { var b = i / 8 * 6.283; P.push([Math.cos(b) * (23 - yawn * 4), -42 + Math.sin(b) * (6 + yawn * 17)]); } P.push([0, -90], [0, -66]);
+        function ring(a, b) { c.beginPath(); for (var q = a; q < b; q++) c.lineTo(P[q][0], P[q][1]); c.closePath(); c.stroke(); }
+        c.strokeStyle = col; c.globalAlpha = .7; c.lineWidth = 1.2; ring(0, 18); ring(18, 26); ring(26, 34); ring(34, 42); c.globalAlpha = 1; c.fillStyle = col; P.forEach(function (p) { c.beginPath(); c.arc(p[0], p[1], 2.2, 0, 7); c.fill(); });
+      }
+      c.restore();
+      // steering wheel and dashboard
+      c.strokeStyle = "#0e1113"; c.lineWidth = 17 * S; c.beginPath(); c.ellipse(cx, 420 * S, 132 * S, 112 * S, 0, Math.PI, 0); c.stroke();
+      blob(-10, 334 * S, W + 20, 60 * S, 0, "#14181b");
+      blob(W - 128, 334 * S - 18, 112, 36, 6, "#0b3b2e"); c.fillStyle = "#fff"; c.font = "700 13px system-ui,sans-serif"; c.textAlign = "left"; c.fillText("ESP32", W - 118, 334 * S + 5);
+      c.beginPath(); c.arc(W - 38, 334 * S, 9, 0, 7); c.fillStyle = alarm ? "rgb(255," + Math.round(60 + 60 * pulse) + ",60)" : "#3ddc84"; c.fill();
+      if (alarm) {
+        c.strokeStyle = "rgba(255,70,60," + (.45 + .5 * pulse) + ")"; c.lineWidth = 12; c.beginPath(); c.roundRect(4, 4, W - 8, H - 8, 9); c.stroke();
+        blob(cx - 82, 14, 164, 40, 8, "#c92a1e"); c.fillStyle = "#fff"; c.font = "800 20px system-ui,sans-serif"; c.textAlign = "center"; c.fillText("WAKE UP!", cx, 41);
+      }
+      c.restore();
+      ss.querySelector(".s-eye").textContent = open < .22 ? "Closed" : open < .7 ? "Half open" : "Open";
+      ss.querySelector(".s-yawn").textContent = yawn > .5 ? "Yes" : "No"; ss.querySelector(".s-esp").textContent = alarm ? "Warning on" : "Quiet";
+      ss.querySelector(".s-num").textContent = Math.round(score) + "%"; var m = ss.querySelector(".meter i"); m.style.width = score + "%"; m.classList.toggle("hot", score >= 70 || alarm);
+    }
+    function set(m) {
+      mode = m; clock = m === "tired" ? .9 : .5; ss.querySelectorAll("[data-m]").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.m === m); });
+      if (calm) { open = { awake: 1, tired: .4, asleep: 0 }[m]; score = { awake: 0, tired: 55, asleep: 100 }[m]; }
+      say.textContent = INFO[m]; judge(); draw();
+    }
+    ss.querySelectorAll("[data-m]").forEach(function (b) { b.addEventListener("click", function () { set(b.dataset.m); }); });
+    ss.querySelector(".s-dots").addEventListener("change", function () { dots = this.checked; draw(); });
+    var sb = ss.querySelector(".s-snd"); sb.addEventListener("change", function () { snd = this.checked; if (snd && !ac) { var A = window.AudioContext || window.webkitAudioContext; if (A) ac = new A(); } });
+    layout(); set("awake"); resized(cv, function () { layout(); draw(); });
+    if (!calm) loop(cv, function (dt) { sim(dt); judge(); draw(); });
+  })();
+
+  /* ---------- Home: switch between demos ---------- */
+  var tl = d.querySelector(".tabs");
+  if (tl) (function () {
+    var tb = [].slice.call(tl.children);
+    function pick(b, f) { tb.forEach(function (x) { var on = x === b; x.setAttribute("aria-selected", on); x.tabIndex = on ? 0 : -1; d.getElementById(x.getAttribute("aria-controls")).hidden = !on; }); if (f) b.focus(); }
+    tb.forEach(function (b, i) {
+      b.addEventListener("click", function () { pick(b); });
+      b.addEventListener("keydown", function (e) { var k = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (k) { e.preventDefault(); pick(tb[(i + k + tb.length) % tb.length], true); } });
+    });
+    tl.hidden = false; pick(tb[0]);
   })();
 })();

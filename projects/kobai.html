@@ -8,12 +8,13 @@
 <meta property="og:title" content="Kobai | Izahben">
 <meta property="og:description" content="A palm-sized plane that you fly from your phone over Wi-Fi.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#111111">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='18' font-weight='700' text-anchor='middle' fill='%23fff'%3EI%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#0b3b2e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b3b2e'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='18' font-weight='700' text-anchor='middle' fill='%23fff'%3EI%3C/text%3E%3C/svg%3E">
 <link rel="canonical" href="https://izahben.github.io/projects/kobai.html"><meta property="og:url" content="https://izahben.github.io/projects/kobai.html">
 <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="../assets/css/style.css?v=775ac558">
-<script src="../assets/js/main.js?v=775ac558" defer></script><script src="../assets/js/demos.js?v=775ac558" defer></script>
+<link rel="preload" href="../assets/fonts/saira.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/style.css?v=af2e47af">
+<script src="../assets/js/main.js?v=af2e47af" defer></script><script src="../assets/js/demos.js?v=af2e47af" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -26,12 +27,14 @@
   </div>
 </header>
 <main id="main">
-<article class="wrap narrow proj">
+<div class="pcb phead"><div class="wrap narrow">
   <p class="crumb"><a href="../projects.html">← All projects</a></p>
   <div class="proj-head"><svg class="ico huge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3L3 11l7 2 2 7 9-17z"/></svg><div>
     <h1>Kobai</h1>
     <p><span class="status s-completed">Completed</span> <span class="status s-badge">40 cm wingspan</span></p></div></div>
   <p class="pills"><a class="pill" href="../projects.html?type=Aviation">Aviation</a><a class="pill" href="../projects.html?type=IoT">IoT</a></p>
+</div></div>
+<article class="wrap narrow proj">
   <section><h2>In one sentence</h2><p class="big">A palm-sized plane that you fly from your phone over Wi-Fi.</p></section>
   <section><h2>The problem</h2><p>Most RC planes need a special transmitter. I wanted to see if an ordinary phone could be the controller.</p></section>
   <section><h2>How it works</h2><ol class="steps"><li><h3>The plane makes its own Wi-Fi</h3><p>An <span class="term" tabindex="0" role="button" data-def="A small, low-cost ESP32 chip with Wi-Fi and Bluetooth.">ESP32-C3</span> in <span class="term" tabindex="0" role="button" data-def="Access Point mode. The chip creates its own Wi-Fi network that your phone can join directly.">AP mode</span> creates a Wi-Fi network that the phone joins.</p></li><li><h3>A web page is the remote</h3><p>Opening a web page on the phone shows two virtual joysticks.</p></li><li><h3>Sticks move the plane</h3><p>The left stick controls throttle. The right stick controls the <span class="term" tabindex="0" role="button" data-def="The hinged part on the tail that makes a plane nose up or down.">elevator</span> and <span class="term" tabindex="0" role="button" data-def="The hinged part on a wing that makes a plane roll left or right.">aileron</span> <span class="term" tabindex="0" role="button" data-def="A small motor that turns to an exact angle. It moves the control surfaces on a plane.">servos</span>. Servo angles are adjustable in software.</p></li></ol></section>
@@ -55,7 +58,7 @@
   <nav class="pn" aria-label="More projects"><a href="fixed-wing-aircraft.html">← Fixed-wing aircraft</a><a href="../projects.html">All projects</a><a href="gamma.html">GAMMA →</a></nav>
 </article>
 </main>
-<footer class="foot">
+<footer class="foot pcb">
   <div class="wrap">
     <nav aria-label="Footer"><a href="../index.html">Home</a><a href="../projects.html">Projects</a><a href="../achievements.html">Achievements</a><a href="../certificates.html">Certificates</a><a href="../learning.html">Learning</a><a href="../contact.html">Contact</a></nav>
     <p>© <span id="yr">2026</span> Izahben. Embedded systems and robotics engineer from Nigeria.</p>

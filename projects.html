@@ -8,12 +8,13 @@
 <meta property="og:title" content="Projects | Izahben">
 <meta property="og:description" content="13 engineering projects by Izahben: robots, AI, IoT, aircraft and student-safety technology.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#111111">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='18' font-weight='700' text-anchor='middle' fill='%23fff'%3EI%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#0b3b2e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b3b2e'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='18' font-weight='700' text-anchor='middle' fill='%23fff'%3EI%3C/text%3E%3C/svg%3E">
 <link rel="canonical" href="https://izahben.github.io/projects.html"><meta property="og:url" content="https://izahben.github.io/projects.html">
 <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="assets/css/style.css?v=775ac558">
-<script src="assets/js/main.js?v=775ac558" defer></script>
+<link rel="preload" href="assets/fonts/saira.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css?v=af2e47af">
+<script src="assets/js/main.js?v=af2e47af" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -26,98 +27,97 @@
   </div>
 </header>
 <main id="main">
-<section class="wrap">
-  <h1>Projects</h1>
-  <p class="lead">13 main projects and a few smaller builds. Tap any card for the full explanation in plain language. Underlined words explain themselves when you tap them.</p>
+<div class="pcb phead"><div class="wrap"><h1>Projects</h1>
+  <p class="lead">13 main projects and a few smaller builds. Tap any card for the full explanation in plain language. Underlined words explain themselves when you tap them.</p></div></div><section class="wrap">
   <label class="find">Search projects<input type="search" id="find" placeholder="Try ESP32, camera or plane" autocomplete="off"></label>
   <div class="filters" role="group" aria-label="Filter projects"><button class="chip-btn on" data-f="All" aria-pressed="true">All</button><button class="chip-btn" data-f="Robotics" aria-pressed="false">Robotics</button><button class="chip-btn" data-f="AI" aria-pressed="false">AI</button><button class="chip-btn" data-f="IoT" aria-pressed="false">IoT</button><button class="chip-btn" data-f="Aviation" aria-pressed="false">Aviation</button><button class="chip-btn" data-f="Agriculture" aria-pressed="false">Agriculture</button><button class="chip-btn" data-f="Safety" aria-pressed="false">Safety</button><button class="chip-btn" data-f="Software" aria-pressed="false">Software</button></div>
   <p class="tech" id="count" aria-live="polite">Showing all 13 projects</p>
-  <div class="grid" id="grid"><a class="card" href="projects/devla-robot.html" data-cats="Robotics" data-find="devla 2nd place, wro 2026 nigeria a self-driving robot car that drives laps around a track, avoids obstacles and parks by itself. completed stm32f103 blue pill vl53l0x tof sensors tca9548a multiplexer tcs34725 colour sensor bmi160 imu drv8833 / mx1508 drivers raspberry pi zero 2w opencv robotics">
-  <div class="card-top"><svg class="ico big" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="8" width="14" height="10" rx="2"/><path d="M12 4v4M9 13h.01M15 13h.01M3 12v3M21 12v3"/></svg><span class="status s-completed">Completed</span></div>
+  <div class="grid" id="grid"><a class="card k-robotics" href="projects/devla-robot.html" data-cats="Robotics" data-find="devla 2nd place, wro 2026 nigeria a self-driving robot car that drives laps around a track, avoids obstacles and parks by itself. completed stm32f103 blue pill vl53l0x tof sensors tca9548a multiplexer tcs34725 colour sensor bmi160 imu drv8833 / mx1508 drivers raspberry pi zero 2w opencv robotics">
+  <div class="card-top"><span class="tile"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="8" width="14" height="10" rx="2"/><path d="M12 4v4M9 13h.01M15 13h.01M3 12v3M21 12v3"/></svg></span><span class="status s-completed">Completed</span></div>
   <h3>DEVLA</h3>
   <p class="badge-line">2nd place, WRO 2026 Nigeria</p>
   <p>A self-driving robot car that drives laps around a track, avoids obstacles and parks by itself.</p>
   <ul class="tags"><li>STM32F103 Blue Pill</li><li>VL53L0X ToF sensors</li><li>TCA9548A multiplexer</li><li>TCS34725 colour sensor</li></ul>
   <span class="has-demo">Interactive demo</span><span class="more">Read the full story →</span>
-</a><a class="card" href="projects/agropolybot.html" data-cats="Agriculture Robotics" data-find="agropolybot 1st place, battle of the bots nigeria, ₦1,000,000 a machine that turns cassava starch into biodegradable plastic. completed esp32-s3 drv8833 motor drivers relays web dashboard agriculture robotics">
-  <div class="card-top"><svg class="ico big" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-9 5-14 15-14 0 10-5 15-14 15M5 19l8-8"/></svg><span class="status s-completed">Completed</span></div>
+</a><a class="card k-agriculture" href="projects/agropolybot.html" data-cats="Agriculture Robotics" data-find="agropolybot 1st place, battle of the bots nigeria, ₦1,000,000 a machine that turns cassava starch into biodegradable plastic. completed esp32-s3 drv8833 motor drivers relays web dashboard agriculture robotics">
+  <div class="card-top"><span class="tile"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-9 5-14 15-14 0 10-5 15-14 15M5 19l8-8"/></svg></span><span class="status s-completed">Completed</span></div>
   <h3>AgroPolyBot</h3>
   <p class="badge-line">1st place, Battle of the Bots Nigeria, ₦1,000,000</p>
   <p>A machine that turns <span class="term" tabindex="0" role="button" data-def="The starchy part of cassava, a common Nigerian crop.">cassava starch</span> into biodegradable plastic.</p>
   <ul class="tags"><li>ESP32-S3</li><li>DRV8833 motor drivers</li><li>Relays</li><li>Web dashboard</li></ul>
   <span class="more">Read the full story →</span>
-</a><a class="card" href="projects/spaar.html" data-cats="Agriculture Robotics AI" data-find="spaar solar-powered ai agricultural robot a solar-powered farm robot that uses ai to help farmers with their work. completed solar power ai embedded electronics agriculture robotics ai">
-  <div class="card-top"><svg class="ico big" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg><span class="status s-completed">Completed</span></div>
+</a><a class="card k-agriculture" href="projects/spaar.html" data-cats="Agriculture Robotics AI" data-find="spaar solar-powered ai agricultural robot a solar-powered farm robot that uses ai to help farmers with their work. completed solar power ai embedded electronics agriculture robotics ai">
+  <div class="card-top"><span class="tile"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg></span><span class="status s-completed">Completed</span></div>
   <h3>SPAAR</h3>
   <p class="badge-line">Solar-Powered AI Agricultural Robot</p>
   <p>A solar-powered farm robot that uses AI to help farmers with their work.</p>
   <ul class="tags"><li>Solar power</li><li>AI</li><li>Embedded electronics</li></ul>
   <span class="more">Read the full story →</span>
-</a><a class="card" href="projects/safesight-ai.html" data-cats="AI Safety IoT" data-find="safesight ai futurehacks submission a car system that watches the driver&#x27;s face and warns when they are getting sleepy. completed mediapipe ai model esp32 camera ai safety iot">
-  <div class="card-top"><svg class="ico big" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span class="status s-completed">Completed</span></div>
+</a><a class="card k-ai" href="projects/safesight-ai.html" data-cats="AI Safety IoT" data-find="safesight ai futurehacks submission a car system that watches the driver&#x27;s face and warns when they are getting sleepy. completed mediapipe ai model esp32 camera ai safety iot">
+  <div class="card-top"><span class="tile"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><span class="status s-completed">Completed</span></div>
   <h3>SafeSight AI</h3>
   <p class="badge-line">FutureHacks submission</p>
   <p>A car system that watches the driver&#x27;s face and warns when they are getting sleepy.</p>
   <ul class="tags"><li>MediaPipe</li><li>AI model</li><li>ESP32</li><li>Camera</li></ul>
-  <span class="more">Read the full story →</span>
-</a><a class="card" href="projects/safespace-csi.html" data-cats="IoT AI Safety" data-find="safespace csi futurehacks submission uses ordinary wi-fi signals to tell whether a person is in a room, with no camera. completed esp32 wi-fi csi signal processing iot ai safety">
-  <div class="card-top"><svg class="ico big" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9a15 15 0 0120 0M5 12.5a10 10 0 0114 0M8.5 16a5 5 0 017 0M12 19.5h.01"/></svg><span class="status s-completed">Completed</span></div>
+  <span class="has-demo">Interactive demo</span><span class="more">Read the full story →</span>
+</a><a class="card k-iot" href="projects/safespace-csi.html" data-cats="IoT AI Safety" data-find="safespace csi futurehacks submission uses ordinary wi-fi signals to tell whether a person is in a room, with no camera. completed esp32 wi-fi csi signal processing iot ai safety">
+  <div class="card-top"><span class="tile"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9a15 15 0 0120 0M5 12.5a10 10 0 0114 0M8.5 16a5 5 0 017 0M12 19.5h.01"/></svg></span><span class="status s-completed">Completed</span></div>
   <h3>SafeSpace CSI</h3>
   <p class="badge-line">FutureHacks submission</p>
   <p>Uses ordinary Wi-Fi signals to tell whether a person is in a room, with no camera.</p>
   <ul class="tags"><li>ESP32</li><li>Wi-Fi CSI</li><li>Signal processing</li></ul>
   <span class="has-demo">Interactive demo</span><span class="more">Read the full story →</span>
-</a><a class="card" href="projects/rfid-voice-lock.html" data-cats="Safety IoT" data-find="rfid voice lock  a door lock that reads an access card and speaks the result out loud. completed rfid reader microcontroller audio output safety iot">
-  <div class="card-top"><svg class="ico big" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg><span class="status s-completed">Completed</span></div>
+</a><a class="card k-safety" href="projects/rfid-voice-lock.html" data-cats="Safety IoT" data-find="rfid voice lock  a door lock that reads an access card and speaks the result out loud. completed rfid reader microcontroller audio output safety iot">
+  <div class="card-top"><span class="tile"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></span><span class="status s-completed">Completed</span></div>
   <h3>RFID Voice Lock</h3>
   
   <p>A door lock that reads an access card and speaks the result out loud.</p>
   <ul class="tags"><li>RFID reader</li><li>Microcontroller</li><li>Audio output</li></ul>
   <span class="more">Read the full story →</span>
-</a><a class="card" href="projects/on-device-ai.html" data-cats="AI IoT" data-find="ai on a tiny chip  small ai models running directly on an esp32, with no internet or cloud. completed esp32-cam edge impulse mjpeg streaming ai iot">
-  <div class="card-top"><svg class="ico big" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></svg><span class="status s-completed">Completed</span></div>
+</a><a class="card k-ai" href="projects/on-device-ai.html" data-cats="AI IoT" data-find="ai on a tiny chip  small ai models running directly on an esp32, with no internet or cloud. completed esp32-cam edge impulse mjpeg streaming ai iot">
+  <div class="card-top"><span class="tile"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></svg></span><span class="status s-completed">Completed</span></div>
   <h3>AI on a tiny chip</h3>
   
   <p>Small AI models running directly on an ESP32, with no internet or cloud.</p>
   <ul class="tags"><li>ESP32-CAM</li><li>Edge Impulse</li><li>MJPEG streaming</li></ul>
   <span class="more">Read the full story →</span>
-</a><a class="card" href="projects/gps-student-tracker.html" data-cats="Safety IoT" data-find="student gps belt tracker built for student safety a belt that lets parents and schools see where a child is, built because of insecurity in nigeria. prototype gps module sim800l microcontroller wearable form safety iot">
-  <div class="card-top"><svg class="ico big" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.5 7-12a7 7 0 10-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span class="status s-prototype">Prototype</span></div>
+</a><a class="card k-safety" href="projects/gps-student-tracker.html" data-cats="Safety IoT" data-find="student gps belt tracker built for student safety a belt that lets parents and schools see where a child is, built because of insecurity in nigeria. prototype gps module sim800l microcontroller wearable form safety iot">
+  <div class="card-top"><span class="tile"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.5 7-12a7 7 0 10-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></span><span class="status s-prototype">Prototype</span></div>
   <h3>Student GPS Belt Tracker</h3>
   <p class="badge-line">Built for student safety</p>
   <p>A belt that lets parents and schools see where a child is, built because of insecurity in Nigeria.</p>
   <ul class="tags"><li>GPS module</li><li>SIM800L</li><li>Microcontroller</li><li>Wearable form</li></ul>
   <span class="more">Read the full story →</span>
-</a><a class="card" href="projects/aquacheck.html" data-cats="IoT Agriculture" data-find="aquacheck stockholm junior water prize 2026 entry a low-cost device that tests water quality and shows if it meets who safety limits. completed esp32 ads1115 ph, tds and turbidity sensors web dashboard iot agriculture">
-  <div class="card-top"><svg class="ico big" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 01-12 0c0-4.5 6-11 6-11z"/></svg><span class="status s-completed">Completed</span></div>
+</a><a class="card k-iot" href="projects/aquacheck.html" data-cats="IoT Agriculture" data-find="aquacheck stockholm junior water prize 2026 entry a low-cost device that tests water quality and shows if it meets who safety limits. completed esp32 ads1115 ph, tds and turbidity sensors web dashboard iot agriculture">
+  <div class="card-top"><span class="tile"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 01-12 0c0-4.5 6-11 6-11z"/></svg></span><span class="status s-completed">Completed</span></div>
   <h3>AquaCheck</h3>
   <p class="badge-line">Stockholm Junior Water Prize 2026 entry</p>
   <p>A low-cost device that tests water quality and shows if it meets WHO safety limits.</p>
   <ul class="tags"><li>ESP32</li><li>ADS1115</li><li>pH, TDS and turbidity sensors</li><li>Web dashboard</li></ul>
   <span class="more">Read the full story →</span>
-</a><a class="card" href="projects/fixed-wing-aircraft.html" data-cats="Aviation" data-find="fixed-wing aircraft two aircraft built two radio-controlled planes i designed and built myself, with my own radio system. completed clark y airfoil brushless motor + esc esp32-s3 arduino nano nrf24l01+pa+lna aviation">
-  <div class="card-top"><svg class="ico big" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3L3 11l7 2 2 7 9-17z"/></svg><span class="status s-completed">Completed</span></div>
+</a><a class="card k-aviation" href="projects/fixed-wing-aircraft.html" data-cats="Aviation" data-find="fixed-wing aircraft two aircraft built two radio-controlled planes i designed and built myself, with my own radio system. completed clark y airfoil brushless motor + esc esp32-s3 arduino nano nrf24l01+pa+lna aviation">
+  <div class="card-top"><span class="tile"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3L3 11l7 2 2 7 9-17z"/></svg></span><span class="status s-completed">Completed</span></div>
   <h3>Fixed-wing aircraft</h3>
   <p class="badge-line">Two aircraft built</p>
   <p>Two radio-controlled planes I designed and built myself, with my own radio system.</p>
   <ul class="tags"><li>Clark Y airfoil</li><li>Brushless motor + ESC</li><li>ESP32-S3</li><li>Arduino Nano</li></ul>
   <span class="more">Read the full story →</span>
-</a><a class="card" href="projects/kobai.html" data-cats="Aviation IoT" data-find="kobai 40 cm wingspan a palm-sized plane that you fly from your phone over wi-fi. completed esp32-c3 web joystick interface servos 40 cm wingspan aviation iot">
-  <div class="card-top"><svg class="ico big" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3L3 11l7 2 2 7 9-17z"/></svg><span class="status s-completed">Completed</span></div>
+</a><a class="card k-aviation" href="projects/kobai.html" data-cats="Aviation IoT" data-find="kobai 40 cm wingspan a palm-sized plane that you fly from your phone over wi-fi. completed esp32-c3 web joystick interface servos 40 cm wingspan aviation iot">
+  <div class="card-top"><span class="tile"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3L3 11l7 2 2 7 9-17z"/></svg></span><span class="status s-completed">Completed</span></div>
   <h3>Kobai</h3>
   <p class="badge-line">40 cm wingspan</p>
   <p>A palm-sized plane that you fly from your phone over Wi-Fi.</p>
   <ul class="tags"><li>ESP32-C3</li><li>Web joystick interface</li><li>Servos</li><li>40 cm wingspan</li></ul>
   <span class="has-demo">Interactive demo</span><span class="more">Read the full story →</span>
-</a><a class="card" href="projects/gamma.html" data-cats="AI IoT" data-find="gamma devla technologies a voice-enabled board that connects real devices to ai. in progress esp32-s3 n16r8 inmp441 microphone max98357a amplifier ssd1306 oled custom pcb mqtt ai iot">
-  <div class="card-top"><svg class="ico big" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h4M7 14h2M15 10h2M15 14h2"/></svg><span class="status s-in-progress">In progress</span></div>
+</a><a class="card k-ai" href="projects/gamma.html" data-cats="AI IoT" data-find="gamma devla technologies a voice-enabled board that connects real devices to ai. in progress esp32-s3 n16r8 inmp441 microphone max98357a amplifier ssd1306 oled custom pcb mqtt ai iot">
+  <div class="card-top"><span class="tile"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h4M7 14h2M15 10h2M15 14h2"/></svg></span><span class="status s-in-progress">In progress</span></div>
   <h3>GAMMA</h3>
   <p class="badge-line">DEVLA Technologies</p>
   <p>A voice-enabled board that connects real devices to AI.</p>
   <ul class="tags"><li>ESP32-S3 N16R8</li><li>INMP441 microphone</li><li>MAX98357A amplifier</li><li>SSD1306 OLED</li></ul>
   <span class="more">Read the full story →</span>
-</a><a class="card" href="projects/drone-firmware.html" data-cats="Aviation Software" data-find="beginner-friendly drone firmware  flight software written from scratch so that anyone can build a stable, low-cost drone. in progress c++ nrf24l01 selectable imu flight control aviation software">
-  <div class="card-top"><svg class="ico big" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="5" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M7 7l2 2M17 7l-2 2M7 17l2-2M17 17l-2-2"/></svg><span class="status s-in-progress">In progress</span></div>
+</a><a class="card k-aviation" href="projects/drone-firmware.html" data-cats="Aviation Software" data-find="beginner-friendly drone firmware  flight software written from scratch so that anyone can build a stable, low-cost drone. in progress c++ nrf24l01 selectable imu flight control aviation software">
+  <div class="card-top"><span class="tile"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="5" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M7 7l2 2M17 7l-2 2M7 17l2-2M17 17l-2-2"/></svg></span><span class="status s-in-progress">In progress</span></div>
   <h3>Beginner-friendly drone firmware</h3>
   
   <p>Flight software written from scratch so that anyone can build a stable, low-cost drone.</p>
@@ -130,7 +130,7 @@
   <ul class="minis"><li class="mini"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8l-5 4 5 4M16 8l5 4-5 4M14 5l-4 14"/></svg><div><h3>Motor-speed web controller</h3><p>Control motor speed from a phone browser using a vertical joystick.</p><p class="tech">ESP32-C3, ESPAsyncWebServer, JSON</p></div></li><li class="mini"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8l-5 4 5 4M16 8l5 4-5 4M14 5l-4 14"/></svg><div><h3>WhatsApp Bible bot</h3><p>A <span class="term" tabindex="0" role="button" data-def="A program that replies to WhatsApp messages automatically.">WhatsApp bot</span> that finds and completes Bible verses using a custom KJV text collection.</p><p class="tech">JavaScript, whatsapp-web.js, OpenAI API</p></div></li><li class="mini"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h4M7 14h2M15 10h2M15 14h2"/></svg><div><h3>ESP32 mini arcade games</h3><p>Small games on a tiny OLED screen: Road Dash, Flappy Box and a Pong-style game.</p><p class="tech">ESP32, SSD1306 OLED</p></div></li><li class="mini"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></svg><div><h3>Board-to-board messaging</h3><p>Demos of two ESP32 boards talking to each other over a wire using <span class="term" tabindex="0" role="button" data-def="A simple wire connection that lets two chips send messages to each other.">UART</span>.</p><p class="tech">ESP32, UART</p></div></li><li class="mini"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9a15 15 0 0120 0M5 12.5a10 10 0 0114 0M8.5 16a5 5 0 017 0M12 19.5h.01"/></svg><div><h3>Bluetooth control panel</h3><p>A breadboard project controlled over <span class="term" tabindex="0" role="button" data-def="Bluetooth Low Energy. A low-power version of Bluetooth.">BLE</span> with a web interface that logs activity in the browser.</p><p class="tech">BLE, JavaScript, IndexedDB</p></div></li></ul>
 </section>
 </main>
-<footer class="foot">
+<footer class="foot pcb">
   <div class="wrap">
     <nav aria-label="Footer"><a href="index.html">Home</a><a href="projects.html">Projects</a><a href="achievements.html">Achievements</a><a href="certificates.html">Certificates</a><a href="learning.html">Learning</a><a href="contact.html">Contact</a></nav>
     <p>© <span id="yr">2026</span> Izahben. Embedded systems and robotics engineer from Nigeria.</p>

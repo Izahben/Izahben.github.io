@@ -26,5 +26,30 @@
     "devla-robot",
     "agropolybot",
     "gamma"
+  ],
+  "board": [
+    "devla-robot",
+    "safesight-ai",
+    "aquacheck",
+    "kobai",
+    "safespace-csi",
+    "gamma"
+  ],
+  "demos": [
+    [
+      "devla-robot",
+      "Self-driving robot",
+      "Drop red and green pillars on the track. DEVLA passes red on the right and green on the left."
+    ],
+    [
+      "safesight-ai",
+      "Sleepy driver alert",
+      "Choose how sleepy the driver is and see when the car reacts."
+    ],
+    [
+      "safespace-csi",
+      "Wi-Fi people sensor",
+      "Add people to the room and watch how they change the Wi-Fi signal. No camera needed."
+    ]
   ]
 }

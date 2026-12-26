@@ -8,12 +8,13 @@
 <meta property="og:title" content="SafeSight AI | Izahben">
 <meta property="og:description" content="A car system that watches the driver&#x27;s face and warns when they are getting sleepy.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#111111">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='18' font-weight='700' text-anchor='middle' fill='%23fff'%3EI%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#0b3b2e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b3b2e'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='18' font-weight='700' text-anchor='middle' fill='%23fff'%3EI%3C/text%3E%3C/svg%3E">
 <link rel="canonical" href="https://izahben.github.io/projects/safesight-ai.html"><meta property="og:url" content="https://izahben.github.io/projects/safesight-ai.html">
 <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="../assets/css/style.css?v=775ac558">
-<script src="../assets/js/main.js?v=775ac558" defer></script>
+<link rel="preload" href="../assets/fonts/saira.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/style.css?v=af2e47af">
+<script src="../assets/js/main.js?v=af2e47af" defer></script><script src="../assets/js/demos.js?v=af2e47af" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -26,16 +27,26 @@
   </div>
 </header>
 <main id="main">
-<article class="wrap narrow proj">
+<div class="pcb phead"><div class="wrap narrow">
   <p class="crumb"><a href="../projects.html">← All projects</a></p>
   <div class="proj-head"><svg class="ico huge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><div>
     <h1>SafeSight AI</h1>
     <p><span class="status s-completed">Completed</span> <span class="status s-badge">FutureHacks submission</span></p></div></div>
   <p class="pills"><a class="pill" href="../projects.html?type=AI">AI</a><a class="pill" href="../projects.html?type=Safety">Safety</a><a class="pill" href="../projects.html?type=IoT">IoT</a></p>
+</div></div>
+<article class="wrap narrow proj">
   <section><h2>In one sentence</h2><p class="big">A car system that watches the driver&#x27;s face and warns when they are getting sleepy.</p></section>
   <section><h2>The problem</h2><p>Drowsy driving causes serious road accidents, and ordinary non-self-driving cars have no protection against it. Many drivers, especially on long journeys, do not realise how tired they are until it is too late.</p></section>
   <section><h2>How it works</h2><ol class="steps"><li><h3>A camera watches the driver</h3><p>A camera points at the driver&#x27;s face while the car is moving.</p></li><li><h3>The face is mapped</h3><p><span class="term" tabindex="0" role="button" data-def="A free tool from Google that finds faces, hands and bodies in camera pictures.">MediaPipe</span> finds the face and its key points, such as the eyes and mouth, many times per second.</p></li><li><h3>An AI judges alertness</h3><p>An <span class="term" tabindex="0" role="button" data-def="A program that has learned patterns from many examples and can then make decisions on new data.">AI model</span> studies how the face is changing and decides whether the driver looks drowsy.</p></li><li><h3>The car reacts</h3><p>If the driver seems drowsy, an <span class="term" tabindex="0" role="button" data-def="A tiny, cheap computer on a single chip with built-in Wi-Fi and Bluetooth. Used inside many smart gadgets.">ESP32</span> in the car triggers a warning to wake them up.</p></li></ol></section>
-  
+  <section><h2>Test the driver</h2><p>Choose how sleepy the driver is and see when the car reacts.</p><div class="demo" id="demo-sight">
+  <div class="demo-bar"><span class="demo-lab">The driver is</span><button class="chip-btn" data-m="awake">Awake</button><button class="chip-btn" data-m="tired">Getting tired</button><button class="chip-btn" data-m="asleep">Falling asleep</button></div>
+  <canvas role="img" aria-label="A driver seen by a camera on the dashboard, with dots marking the eyes, mouth and face"></canvas>
+  <div class="level"><span>Sleepiness level</span><strong class="s-num"></strong><div class="meter"><i></i></div></div>
+  <dl class="read"><div><dt>Eyes</dt><dd class="s-eye"></dd></div><div><dt>Yawning</dt><dd class="s-yawn"></dd></div><div><dt>ESP32</dt><dd class="s-esp"></dd></div></dl>
+  <p class="demo-say" aria-live="polite"></p>
+  <div class="demo-bar"><label class="opt"><input type="checkbox" class="s-dots" checked> Show face points</label><label class="opt"><input type="checkbox" class="s-snd"> Warning sound</label></div>
+  <p class="tech">The mark on the bar is where the warning starts. This is a simplified simulation with a cartoon driver and example numbers, not the real AI model.</p>
+</div></section>
   <section><h2>What I did</h2><p>Built the system and the hardware warning side.</p></section>
   <section><h2>Tech used</h2><ul class="tags"><li>MediaPipe</li><li>AI model</li><li>ESP32</li><li>Camera</li></ul></section>
   <section><h2>Results</h2><ul class='ticks'><li>Submitted to FutureHacks</li></ul></section>
@@ -44,7 +55,7 @@
   <nav class="pn" aria-label="More projects"><a href="spaar.html">← SPAAR</a><a href="../projects.html">All projects</a><a href="safespace-csi.html">SafeSpace CSI →</a></nav>
 </article>
 </main>
-<footer class="foot">
+<footer class="foot pcb">
   <div class="wrap">
     <nav aria-label="Footer"><a href="../index.html">Home</a><a href="../projects.html">Projects</a><a href="../achievements.html">Achievements</a><a href="../certificates.html">Certificates</a><a href="../learning.html">Learning</a><a href="../contact.html">Contact</a></nav>
     <p>© <span id="yr">2026</span> Izahben. Embedded systems and robotics engineer from Nigeria.</p>
