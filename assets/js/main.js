@@ -55,21 +55,31 @@
   });
   addEventListener("scroll", function () { if (tip && Math.abs(scrollY - openY) > 60) hide(); }, { passive: true });
 
-  // project filter
+  // project search + filter (the choice is kept in the address, so it can be shared)
   var grid = d.getElementById("grid");
   if (grid) {
-    var empty = d.querySelector(".empty");
-    d.querySelectorAll(".chip-btn[data-f]").forEach(function (b) {
-      b.addEventListener("click", function () {
-        d.querySelectorAll(".chip-btn[data-f]").forEach(function (x) { x.classList.toggle("on", x === b); });
-        var f = b.dataset.f, n = 0;
-        grid.querySelectorAll(".card").forEach(function (c) {
-          var ok = f === "All" || c.dataset.cats.split(" ").indexOf(f) > -1;
-          c.hidden = !ok; if (ok) n++;
-        });
-        if (empty) empty.hidden = n > 0;
+    var empty = d.querySelector(".empty"), find = d.getElementById("find"), count = d.getElementById("count");
+    var cards = [].slice.call(grid.querySelectorAll(".card")), btns = [].slice.call(d.querySelectorAll(".chip-btn[data-f]"));
+    var ps = new URLSearchParams(location.search), type = ps.get("type") || "All";
+    if (!btns.some(function (b) { return b.dataset.f === type; })) type = "All";
+    find.value = ps.get("q") || "";
+    var apply = function (save) {
+      var words = find.value.toLowerCase().split(/\s+/).filter(Boolean), n = 0;
+      btns.forEach(function (b) { var on = b.dataset.f === type; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
+      cards.forEach(function (c) {
+        var ok = (type === "All" || c.dataset.cats.split(" ").indexOf(type) > -1) && words.every(function (w) { return c.dataset.find.indexOf(w) > -1; });
+        c.hidden = !ok; if (ok) n++;
       });
-    });
+      empty.hidden = n > 0;
+      count.textContent = n === cards.length ? "Showing all " + n + " projects" : "Showing " + n + " of " + cards.length + " projects";
+      if (save) {
+        var q = new URLSearchParams(); if (type !== "All") q.set("type", type); if (find.value.trim()) q.set("q", find.value.trim());
+        try { history.replaceState(null, "", location.pathname + (q.toString() ? "?" + q : "")); } catch (e) {}
+      }
+    };
+    btns.forEach(function (b) { b.addEventListener("click", function () { type = b.dataset.f; apply(true); }); });
+    find.addEventListener("input", function () { apply(true); });
+    apply(false);
   }
 
   // certificate filter + lightbox

@@ -20,7 +20,7 @@
       "tech": ["STM32F103 Blue Pill", "VL53L0X ToF sensors", "TCA9548A multiplexer", "TCS34725 colour sensor", "BMI160 IMU", "DRV8833 / MX1508 drivers", "Raspberry Pi Zero 2W", "OpenCV"],
       "results": ["2nd place at the WRO 2026 Nigeria national competition (Future Engineers category)"],
       "learned": "My first version used an ESP32-S3, but its motor-control timers conflicted with each other. I moved the whole design to an STM32 chip. Knowing when to change the platform instead of fighting it saved weeks. I also learned that most robot bugs are timing bugs, so I now log everything.",
-      "links": []
+      "links": [{"label": "See the code on GitHub", "url": "https://github.com/Izahben/WRO2026-Future-Engineers-DEVLA"}]
     },
     {
       "slug": "agropolybot",
@@ -81,7 +81,7 @@
       "tech": ["MediaPipe", "AI model", "ESP32", "Camera"],
       "results": ["Submitted to FutureHacks"],
       "learned": "A safety system must be fast and must not cry wolf. I learned to balance sensitivity against false alarms, because a driver who gets false warnings will switch the system off.",
-      "links": []
+      "links": [{"label": "See the code on GitHub", "url": "https://github.com/Izahben/SafeSightAI"}]
     },
     {
       "slug": "safespace-csi",
@@ -102,7 +102,7 @@
       "tech": ["ESP32", "Wi-Fi CSI", "Signal processing"],
       "results": ["Submitted to FutureHacks"],
       "learned": "Wi-Fi signals are noisy. I learned that detecting a change is easier than measuring an absolute value, and that filtering the data matters more than the detection rule.",
-      "links": []
+      "links": [{"label": "See the code on GitHub", "url": "https://github.com/Izahben/SafeSpace-CSI"}]
     },
     {
       "slug": "rfid-voice-lock",
@@ -244,7 +244,7 @@
       "tech": ["ESP32-S3 N16R8", "INMP441 microphone", "MAX98357A amplifier", "SSD1306 OLED", "Custom PCB", "MQTT"],
       "results": [],
       "learned": "Separating 'the command was sent' from 'the thing actually happened' is the core of reliable IoT. I design around that rule now.",
-      "links": []
+      "links": [{"label": "See the code on GitHub", "url": "https://github.com/Izahben/Gamma-AIIOT-Board"}]
     },
     {
       "slug": "drone-firmware",

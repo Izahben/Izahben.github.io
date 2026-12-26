@@ -12,8 +12,8 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='18' font-weight='700' text-anchor='middle' fill='%23fff'%3EI%3C/text%3E%3C/svg%3E">
 <link rel="canonical" href="https://izahben.github.io/projects/drone-firmware.html"><meta property="og:url" content="https://izahben.github.io/projects/drone-firmware.html">
 <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="../assets/css/style.css">
-<script src="../assets/js/main.js" defer></script>
+<link rel="stylesheet" href="../assets/css/style.css?v=775ac558">
+<script src="../assets/js/main.js?v=775ac558" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -21,7 +21,7 @@
   <div class="wrap bar">
     <a class="brand" href="../index.html">Izahben</a>
     <button class="burger" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span><span></span></button>
-    <nav id="nav" aria-label="Main"><a href="../index.html">Home</a><a href="../projects.html" aria-current="page">Projects</a><a href="../achievements.html">Achievements</a><a href="../certificates.html">Certificates</a><a href="../learning.html">Learning</a></nav>
+    <nav id="nav" aria-label="Main"><a href="../index.html">Home</a><a href="../projects.html" aria-current="page">Projects</a><a href="../achievements.html">Achievements</a><a href="../certificates.html">Certificates</a><a href="../learning.html">Learning</a><a href="../contact.html">Contact</a></nav>
     <button class="theme" aria-label="Switch light or dark mode" title="Light / dark">◐</button>
   </div>
 </header>
@@ -31,9 +31,11 @@
   <div class="proj-head"><svg class="ico huge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="5" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M7 7l2 2M17 7l-2 2M7 17l2-2M17 17l-2-2"/></svg><div>
     <h1>Beginner-friendly drone firmware</h1>
     <p><span class="status s-in-progress">In progress</span> </p></div></div>
+  <p class="pills"><a class="pill" href="../projects.html?type=Aviation">Aviation</a><a class="pill" href="../projects.html?type=Software">Software</a></p>
   <section><h2>In one sentence</h2><p class="big">Flight software written from scratch so that anyone can build a stable, low-cost drone.</p></section>
   <section><h2>The problem</h2><p>FPV flight controllers, radios and goggles are expensive for beginners, and tuning a drone usually means hand-tuning <span class="term" tabindex="0" role="button" data-def="A common control method that keeps something steady, like a drone staying level, by constantly correcting small errors.">PID</span> settings. I want to make building a drone cheaper and easier.</p></section>
   <section><h2>How it works</h2><ol class="steps"><li><h3>Flash, configure, fly</h3><p>The goal is a Betaflight-style experience: flash the firmware, choose your parts, pair the transmitter and fly with automatic stabilisation.</p></li><li><h3>Choose your parts</h3><p>Users will be able to pick the sensor (BMI160, MPU6500, MPU6050 and others), the microcontroller and the pin layout.</p></li><li><h3>Cheap radio</h3><p>It works with the low-cost <span class="term" tabindex="0" role="button" data-def="A small, cheap radio chip for sending short messages between two devices.">NRF24L01</span> radio instead of expensive FPV gear. Advanced users can still tune the <span class="term" tabindex="0" role="button" data-def="A common control method that keeps something steady, like a drone staying level, by constantly correcting small errors.">PID</span> values.</p></li></ol></section>
+  
   <section><h2>What I did</h2><p>Sole developer.</p></section>
   <section><h2>Tech used</h2><ul class="tags"><li>C++</li><li>NRF24L01</li><li>Selectable IMU</li><li>Flight control</li></ul></section>
   
@@ -44,7 +46,7 @@
 </main>
 <footer class="foot">
   <div class="wrap">
-    <nav aria-label="Footer"><a href="../index.html">Home</a><a href="../projects.html">Projects</a><a href="../achievements.html">Achievements</a><a href="../certificates.html">Certificates</a><a href="../learning.html">Learning</a></nav>
+    <nav aria-label="Footer"><a href="../index.html">Home</a><a href="../projects.html">Projects</a><a href="../achievements.html">Achievements</a><a href="../certificates.html">Certificates</a><a href="../learning.html">Learning</a><a href="../contact.html">Contact</a></nav>
     <p>© <span id="yr">2026</span> Izahben. Embedded systems and robotics engineer from Nigeria.</p>
   </div>
 </footer>

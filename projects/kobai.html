@@ -12,8 +12,8 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='18' font-weight='700' text-anchor='middle' fill='%23fff'%3EI%3C/text%3E%3C/svg%3E">
 <link rel="canonical" href="https://izahben.github.io/projects/kobai.html"><meta property="og:url" content="https://izahben.github.io/projects/kobai.html">
 <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="../assets/css/style.css">
-<script src="../assets/js/main.js" defer></script>
+<link rel="stylesheet" href="../assets/css/style.css?v=775ac558">
+<script src="../assets/js/main.js?v=775ac558" defer></script><script src="../assets/js/demos.js?v=775ac558" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -21,7 +21,7 @@
   <div class="wrap bar">
     <a class="brand" href="../index.html">Izahben</a>
     <button class="burger" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span><span></span></button>
-    <nav id="nav" aria-label="Main"><a href="../index.html">Home</a><a href="../projects.html" aria-current="page">Projects</a><a href="../achievements.html">Achievements</a><a href="../certificates.html">Certificates</a><a href="../learning.html">Learning</a></nav>
+    <nav id="nav" aria-label="Main"><a href="../index.html">Home</a><a href="../projects.html" aria-current="page">Projects</a><a href="../achievements.html">Achievements</a><a href="../certificates.html">Certificates</a><a href="../learning.html">Learning</a><a href="../contact.html">Contact</a></nav>
     <button class="theme" aria-label="Switch light or dark mode" title="Light / dark">◐</button>
   </div>
 </header>
@@ -31,9 +31,22 @@
   <div class="proj-head"><svg class="ico huge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3L3 11l7 2 2 7 9-17z"/></svg><div>
     <h1>Kobai</h1>
     <p><span class="status s-completed">Completed</span> <span class="status s-badge">40 cm wingspan</span></p></div></div>
+  <p class="pills"><a class="pill" href="../projects.html?type=Aviation">Aviation</a><a class="pill" href="../projects.html?type=IoT">IoT</a></p>
   <section><h2>In one sentence</h2><p class="big">A palm-sized plane that you fly from your phone over Wi-Fi.</p></section>
   <section><h2>The problem</h2><p>Most RC planes need a special transmitter. I wanted to see if an ordinary phone could be the controller.</p></section>
   <section><h2>How it works</h2><ol class="steps"><li><h3>The plane makes its own Wi-Fi</h3><p>An <span class="term" tabindex="0" role="button" data-def="A small, low-cost ESP32 chip with Wi-Fi and Bluetooth.">ESP32-C3</span> in <span class="term" tabindex="0" role="button" data-def="Access Point mode. The chip creates its own Wi-Fi network that your phone can join directly.">AP mode</span> creates a Wi-Fi network that the phone joins.</p></li><li><h3>A web page is the remote</h3><p>Opening a web page on the phone shows two virtual joysticks.</p></li><li><h3>Sticks move the plane</h3><p>The left stick controls throttle. The right stick controls the <span class="term" tabindex="0" role="button" data-def="The hinged part on the tail that makes a plane nose up or down.">elevator</span> and <span class="term" tabindex="0" role="button" data-def="The hinged part on a wing that makes a plane roll left or right.">aileron</span> <span class="term" tabindex="0" role="button" data-def="A small motor that turns to an exact angle. It moves the control surfaces on a plane.">servos</span>. Servo angles are adjustable in software.</p></li></ol></section>
+  <section><h2>Try the controls</h2><p>These work like the two joysticks on the phone page.</p><div class="demo" id="demo-kobai">
+  <svg viewBox="0 0 320 190" role="img" aria-label="A small plane seen from behind that tilts as you move the joysticks">
+    <rect width="320" height="190" fill="#8ec5f4"/><g class="kb-sky"><rect x="0" y="125" width="320" height="160" fill="#6aa84f"/><path d="M0 126l50-18 46 18 60-26 58 26 50-16 56 16z" fill="#5b8f49"/></g>
+    <g class="kb-plane"><rect x="-90" y="-4" width="180" height="7" rx="3" fill="#fff" stroke="#141414" stroke-width="1.5"/>
+      <rect class="al" x="-88" y="2" width="34" height="6" fill="#0b5fff"/><rect class="ar" x="54" y="2" width="34" height="6" fill="#0b5fff"/>
+      <rect x="-32" y="-15" width="64" height="5" rx="2" fill="#fff" stroke="#141414" stroke-width="1.5"/><rect x="-2.5" y="-38" width="5" height="28" fill="#0b5fff"/>
+      <circle r="13" fill="#141414"/><g class="kb-prop"><rect x="-24" y="-1.5" width="48" height="3" rx="1.5" fill="#777"/></g></g></svg>
+  <div class="sticks"><div><div class="stick" data-s="l" tabindex="0" role="group" aria-label="Throttle stick. Use the up and down arrow keys"><span></span></div><p>Throttle</p></div>
+    <div><div class="stick" data-s="r" tabindex="0" role="group" aria-label="Steering stick. Use the arrow keys"><span></span></div><p>Steer and climb</p></div></div>
+  <dl class="read"><div><dt>Throttle</dt><dd class="k-thr"></dd></div><div><dt>Aileron servo</dt><dd class="k-ail"></dd></div><div><dt>Elevator servo</dt><dd class="k-ele"></dd></div></dl>
+  <p class="tech">Drag the sticks, or use your arrow keys. Pull the right stick down to climb. This is a simplified demo and the servo angles are examples.</p>
+</div></section>
   <section><h2>What I did</h2><p>Designed, built and programmed the plane and its phone controller.</p></section>
   <section><h2>Tech used</h2><ul class="tags"><li>ESP32-C3</li><li>Web joystick interface</li><li>Servos</li><li>40 cm wingspan</li></ul></section>
   
@@ -44,7 +57,7 @@
 </main>
 <footer class="foot">
   <div class="wrap">
-    <nav aria-label="Footer"><a href="../index.html">Home</a><a href="../projects.html">Projects</a><a href="../achievements.html">Achievements</a><a href="../certificates.html">Certificates</a><a href="../learning.html">Learning</a></nav>
+    <nav aria-label="Footer"><a href="../index.html">Home</a><a href="../projects.html">Projects</a><a href="../achievements.html">Achievements</a><a href="../certificates.html">Certificates</a><a href="../learning.html">Learning</a><a href="../contact.html">Contact</a></nav>
     <p>© <span id="yr">2026</span> Izahben. Embedded systems and robotics engineer from Nigeria.</p>
   </div>
 </footer>

@@ -16,10 +16,15 @@
   "aim": "Build technology that solves real problems in Nigeria and beyond, starting with robots, safety systems and AI that runs on low-cost hardware.",
   "contact": {
     "email": "",
-    "github": "",
+    "github": "https://github.com/Izahben",
     "linkedin": "",
     "whatsapp": "",
     "instagram": ""
   },
-  "formspree": ""
+  "formspree": "",
+  "featured": [
+    "devla-robot",
+    "agropolybot",
+    "gamma"
+  ]
 }

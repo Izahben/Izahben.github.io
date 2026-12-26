@@ -30,3 +30,7 @@ Compress images first (WebP or JPG, under 200 KB each).
 3. Repository Settings > Pages > Deploy from a branch > `main` / root.
 4. Your site is live at `https://<your-github-username>.github.io/`.
 5. Put that URL in `data/site.json` as `base_url`, run `python3 build.py`, and push again.
+
+## Interactive parts
+- Demos live in `assets/js/demos.js`. `DEMOS` in `build.py` says which project page shows which demo.
+- `featured` in `data/site.json` picks the projects shown on the Home page.

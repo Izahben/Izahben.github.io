@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Static site generator. Run: python3 build.py
 Reads /data/*.json, writes the HTML pages. Edit the JSON, then rebuild."""
-import json, re, sys
+import hashlib, json, re, sys
 from html import escape
 from pathlib import Path
 
@@ -9,6 +9,8 @@ ROOT = Path(__file__).parent
 D = lambda n: json.loads((ROOT / "data" / n).read_text(encoding="utf-8"))
 SITE, GLOSS, PROJ, PAGES = D("site.json"), D("glossary.json"), D("projects.json"), D("pages.json")
 WARN = []
+# Changes whenever the CSS or JS changes, so visitors never get an old cached copy.
+VER = hashlib.md5(b"".join(p.read_bytes() for p in sorted((ROOT / "assets").glob("*s/*.*s*")))).hexdigest()[:8]
 
 ICONS = {
     "robot": '<rect x="5" y="8" width="14" height="10" rx="2"/><path d="M12 4v4M9 13h.01M15 13h.01M3 12v3M21 12v3"/>',
@@ -64,7 +66,7 @@ FAV = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 
        "%3Ctext x='16' y='22' font-family='Arial' font-size='18' font-weight='700' text-anchor='middle' fill='%23fff'%3E" + NAME[0] + "%3C/text%3E%3C/svg%3E")
 
 def page(fname, title, desc, body, depth=0, active=None, extra_head=""):
-    p = "../" * depth
+    p = "/" if fname == "404.html" else "../" * depth  # 404 can appear at any address
     nav = "".join(
         f'<a href="{p}{h}"' + (' aria-current="page"' if h == active else "") + f">{t}</a>" for h, t in NAV)
     base = SITE["base_url"].rstrip("/")
@@ -74,6 +76,7 @@ def page(fname, title, desc, body, depth=0, active=None, extra_head=""):
                f'<meta property="og:url" content="{base}/{fname}">')
         if (ROOT / "assets/img/og.jpg").exists():
             seo += f'<meta property="og:image" content="{base}/assets/img/og.jpg">'
+    demo_js = f'<script src="{p}assets/js/demos.js?v={VER}" defer></script>' if 'class="demo"' in body else ""
     foot = "".join(f'<a href="{p}{h}">{t}</a>' for h, t in NAV)
     full_title = f"{title} | {NAME}" if title != NAME else f"{NAME} | {SITE['tagline']}"
     return f"""<!doctype html>
@@ -90,8 +93,8 @@ def page(fname, title, desc, body, depth=0, active=None, extra_head=""):
 <link rel="icon" href="{FAV}">
 {seo}{extra_head}
 <script>try{{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}}catch(e){{}}</script>
-<link rel="stylesheet" href="{p}assets/css/style.css">
-<script src="{p}assets/js/main.js" defer></script>
+<link rel="stylesheet" href="{p}assets/css/style.css?v={VER}">
+<script src="{p}assets/js/main.js?v={VER}" defer></script>{demo_js}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -123,6 +126,42 @@ def write(rel, html):
 def btn(href, label, kind=""):
     return f'<a class="btn {kind}" href="{href}">{label}</a>'
 
+# ---------------- Interactive demos (logic is in assets/js/demos.js) ----------------
+DEMO_DEVLA = """<div class="demo" id="demo-devla">
+  <div class="demo-bar"><span class="demo-lab">Pillar to add</span>
+    <button class="chip-btn" data-col="red" aria-pressed="true"><i class="sw red"></i>Red</button>
+    <button class="chip-btn" data-col="green" aria-pressed="false"><i class="sw green"></i>Green</button>
+    <button class="chip-btn demo-rand">Add for me</button>
+    <button class="chip-btn demo-clear">Clear</button>
+    <button class="chip-btn demo-go">Pause</button></div>
+  <canvas role="img" aria-label="Top view of a robot car driving laps around a walled track and steering around coloured pillars"></canvas>
+  <dl class="read"><div class="wide"><dt>Robot is</dt><dd class="v-mode"></dd></div><div><dt>Lap</dt><dd class="v-lap"></dd></div>
+    <div><dt>Left wall</dt><dd class="v-l"></dd></div><div><dt>Front wall</dt><dd class="v-f"></dd></div><div><dt>Right wall</dt><dd class="v-r"></dd></div></dl>
+  <p class="demo-say" aria-live="polite">Tap the track to add a pillar. Tap a pillar to remove it.</p>
+  <p class="tech">A simplified simulation, not the robot's real firmware. The blue lines show what its distance sensors measure.</p>
+</div>"""
+DEMO_KOBAI = """<div class="demo" id="demo-kobai">
+  <svg viewBox="0 0 320 190" role="img" aria-label="A small plane seen from behind that tilts as you move the joysticks">
+    <rect width="320" height="190" fill="#8ec5f4"/><g class="kb-sky"><rect x="0" y="125" width="320" height="160" fill="#6aa84f"/><path d="M0 126l50-18 46 18 60-26 58 26 50-16 56 16z" fill="#5b8f49"/></g>
+    <g class="kb-plane"><rect x="-90" y="-4" width="180" height="7" rx="3" fill="#fff" stroke="#141414" stroke-width="1.5"/>
+      <rect class="al" x="-88" y="2" width="34" height="6" fill="#0b5fff"/><rect class="ar" x="54" y="2" width="34" height="6" fill="#0b5fff"/>
+      <rect x="-32" y="-15" width="64" height="5" rx="2" fill="#fff" stroke="#141414" stroke-width="1.5"/><rect x="-2.5" y="-38" width="5" height="28" fill="#0b5fff"/>
+      <circle r="13" fill="#141414"/><g class="kb-prop"><rect x="-24" y="-1.5" width="48" height="3" rx="1.5" fill="#777"/></g></g></svg>
+  <div class="sticks"><div><div class="stick" data-s="l" tabindex="0" role="group" aria-label="Throttle stick. Use the up and down arrow keys"><span></span></div><p>Throttle</p></div>
+    <div><div class="stick" data-s="r" tabindex="0" role="group" aria-label="Steering stick. Use the arrow keys"><span></span></div><p>Steer and climb</p></div></div>
+  <dl class="read"><div><dt>Throttle</dt><dd class="k-thr"></dd></div><div><dt>Aileron servo</dt><dd class="k-ail"></dd></div><div><dt>Elevator servo</dt><dd class="k-ele"></dd></div></dl>
+  <p class="tech">Drag the sticks, or use your arrow keys. Pull the right stick down to climb. This is a simplified demo and the servo angles are examples.</p>
+</div>"""
+DEMO_CSI = """<div class="demo" id="demo-csi">
+  <div class="demo-bar"><label class="chip-btn"><input type="checkbox"> Put a person in the room</label>
+    <label class="rng">Move them <input type="range" min="0" max="100" value="45"></label><strong class="c-out" aria-live="polite"></strong></div>
+  <canvas role="img" aria-label="A router sending Wi-Fi to an ESP32, with bars showing how the signal changes when a person is present"></canvas>
+  <p class="tech">The dashed line is the empty room. The bars are the live signal. This is a simplified illustration with made-up signal values.</p>
+</div>"""
+DEMOS = {"devla-robot": ("Drive it yourself", "Add red and green pillars and watch the robot react. It passes red on the right and green on the left.", DEMO_DEVLA),
+         "kobai": ("Try the controls", "These work like the two joysticks on the phone page.", DEMO_KOBAI),
+         "safespace-csi": ("See the idea", "Put someone in the room and watch the signal change.", DEMO_CSI)}
+
 # ---------------- Home ----------------
 def home():
     photo = ""
@@ -136,6 +175,7 @@ def home():
     btns = btn("projects.html", "See my projects", "primary") + btn("achievements.html", "See my achievements")
     if HAS_CONTACT:
         btns += btn("contact.html", "Contact me")
+    featured = "".join(card(p) for p in PROJ["projects"] if p["slug"] in SITE["featured"])
     body = f"""<section class="hero wrap{' has-photo' if photo else ''}">
   <div class="hero-text">
     <p class="eyebrow">Hello, I am</p>
@@ -146,6 +186,16 @@ def home():
     <div class="actions">{btns}</div>
   </div>
   {photo}
+</section>
+<section class="wrap block">
+  <h2>Try my robot</h2>
+  <p class="lead">DEVLA drives itself around a track. Drop red and green pillars in its way: it passes red on the right and green on the left. <a href="projects/devla-robot.html">How the real one works</a></p>
+  {DEMO_DEVLA}
+</section>
+<section class="wrap block">
+  <h2>Start with these projects</h2>
+  <div class="grid">{featured}</div>
+  <div class="actions">{btn("projects.html", f"See all {len(PROJ['projects'])} projects")}</div>
 </section>
 <section class="band"><div class="wrap narrow">
   <h2>My aim</h2>
@@ -160,19 +210,21 @@ def card(pr):
     tags = "".join(f"<li>{escape(t)}</li>" for t in pr["tech"][:4])
     badge = f'<p class="badge-line">{escape(pr["badge"])}</p>' if pr["badge"] else ""
     st = pr["status"].lower().replace(" ", "-")
-    return f"""<a class="card" href="projects/{pr['slug']}.html" data-cats="{' '.join(pr['cats'])}">
+    find = plain(" ".join([pr["name"], pr["badge"], pr["oneliner"], pr["status"], *pr["tech"], *pr["cats"]])).lower()
+    demo = '<span class="has-demo">Interactive demo</span>' if pr["slug"] in DEMOS else ""
+    return f"""<a class="card" href="projects/{pr['slug']}.html" data-cats="{' '.join(pr['cats'])}" data-find="{escape(find, quote=True)}">
   <div class="card-top">{icon(pr['icon'], 'ico big')}<span class="status s-{st}">{escape(pr['status'])}</span></div>
   <h3>{escape(pr['name'])}</h3>
   {badge}
   <p>{rich(pr['oneliner'])}</p>
   <ul class="tags">{tags}</ul>
-  <span class="more">Read the full story →</span>
+  {demo}<span class="more">Read the full story →</span>
 </a>"""
 
 def projects():
     cats = [c for c in ORDER if any(c in p["cats"] for p in PROJ["projects"])]
-    filt = '<button class="chip-btn on" data-f="All">All</button>' + "".join(
-        f'<button class="chip-btn" data-f="{c}">{c}</button>' for c in cats)
+    filt = '<button class="chip-btn on" data-f="All" aria-pressed="true">All</button>' + "".join(
+        f'<button class="chip-btn" data-f="{c}" aria-pressed="false">{c}</button>' for c in cats)
     cards = "".join(card(p) for p in PROJ["projects"])
     side = "".join(
         f"""<li class="mini">{icon(s['icon'])}<div><h3>{escape(s['name'])}</h3><p>{rich(s['line'])}</p><p class="tech">{escape(s['tech'])}</p></div></li>"""
@@ -181,9 +233,11 @@ def projects():
     body = f"""<section class="wrap">
   <h1>Projects</h1>
   <p class="lead">{n} main projects and a few smaller builds. Tap any card for the full explanation in plain language. Underlined words explain themselves when you tap them.</p>
+  <label class="find">Search projects<input type="search" id="find" placeholder="Try ESP32, camera or plane" autocomplete="off"></label>
   <div class="filters" role="group" aria-label="Filter projects">{filt}</div>
+  <p class="tech" id="count" aria-live="polite">Showing all {n} projects</p>
   <div class="grid" id="grid">{cards}</div>
-  <p class="empty" hidden>No projects in this group yet.</p>
+  <p class="empty" hidden>No projects match. Try a different word or choose All.</p>
   <h2 class="sp">Smaller builds</h2>
   <p>Quick experiments that sharpened my skills.</p>
   <ul class="minis">{side}</ul>
@@ -215,14 +269,21 @@ def projects():
         pn += '<a href="../projects.html">All projects</a>'
         if nxt: pn += f'<a href="{nxt["slug"]}.html">{escape(nxt["name"])} →</a>'
         st = pr["status"].lower().replace(" ", "-")
+        demo = ""
+        if pr["slug"] in DEMOS:
+            dt, dd, dh = DEMOS[pr["slug"]]
+            demo = f"<section><h2>{dt}</h2><p>{dd}</p>{dh}</section>"
+        cats = "".join(f'<a class="pill" href="../projects.html?type={c}">{c}</a>' for c in pr["cats"])
         body = f"""<article class="wrap narrow proj">
   <p class="crumb"><a href="../projects.html">← All projects</a></p>
   <div class="proj-head">{icon(pr['icon'], 'ico huge')}<div>
     <h1>{escape(pr['name'])}</h1>
     <p><span class="status s-{st}">{escape(pr['status'])}</span> {badge}</p></div></div>
+  <p class="pills">{cats}</p>
   <section><h2>In one sentence</h2><p class="big">{rich(pr['oneliner'])}</p></section>
   <section><h2>The problem</h2><p>{rich(pr['problem'])}</p></section>
   <section><h2>How it works</h2><ol class="steps">{steps}</ol></section>
+  {demo}
   <section><h2>What I did</h2><p>{rich(pr['role'])}</p></section>
   <section><h2>Tech used</h2><ul class="tags">{tech}</ul></section>
   {results}
@@ -268,7 +329,7 @@ def certs():
         filt = '<div class="filters"><button class="chip-btn on" data-g="All">All</button>' + "".join(
             f'<button class="chip-btn" data-g="{escape(g)}">{escape(g)}</button>' for g in groups) + "</div>"
     body = f"""<section class="wrap"><h1>Certificates</h1>
-<p class="lead">Proof of the work. Tap a certificate to see it full size.</p>{filt}
+<p class="lead">{"Competition results and awards." if len(missing) == len(PAGES["certs"]) else "Proof of the work. Tap a certificate to see it full size."}</p>{filt}
 <div class="certs" id="certs">{cards}</div>
 <dialog id="lb"><button class="close" aria-label="Close">✕</button><img alt=""></dialog></section>"""
     write("certificates.html", page("certificates.html", "Certificates",
