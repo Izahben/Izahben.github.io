@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DEVLA | Izahben</title>
+<meta name="description" content="A self-driving robot car that drives laps around a track, avoids obstacles and parks by itself.">
+<meta property="og:title" content="DEVLA | Izahben">
+<meta property="og:description" content="A self-driving robot car that drives laps around a track, avoids obstacles and parks by itself.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#111111">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='18' font-weight='700' text-anchor='middle' fill='%23fff'%3EI%3C/text%3E%3C/svg%3E">
+<link rel="canonical" href="https://izahben.github.io/projects/devla-robot.html"><meta property="og:url" content="https://izahben.github.io/projects/devla-robot.html">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../assets/css/style.css">
+<script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="../index.html">Izahben</a>
+    <button class="burger" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span><span></span></button>
+    <nav id="nav" aria-label="Main"><a href="../index.html">Home</a><a href="../projects.html" aria-current="page">Projects</a><a href="../achievements.html">Achievements</a><a href="../certificates.html">Certificates</a><a href="../learning.html">Learning</a></nav>
+    <button class="theme" aria-label="Switch light or dark mode" title="Light / dark">◐</button>
+  </div>
+</header>
+<main id="main">
+<article class="wrap narrow proj">
+  <p class="crumb"><a href="../projects.html">← All projects</a></p>
+  <div class="proj-head"><svg class="ico huge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="8" width="14" height="10" rx="2"/><path d="M12 4v4M9 13h.01M15 13h.01M3 12v3M21 12v3"/></svg><div>
+    <h1>DEVLA</h1>
+    <p><span class="status s-completed">Completed</span> <span class="status s-badge">2nd place, WRO 2026 Nigeria</span></p></div></div>
+  <section><h2>In one sentence</h2><p class="big">A self-driving robot car that drives laps around a track, avoids obstacles and parks by itself.</p></section>
+  <section><h2>The problem</h2><p>The World Robot Olympiad Future Engineers challenge asks student teams to build a small car that drives itself with no remote control. It must follow a walled track, count its laps, steer around coloured pillars and finally park. The car has to read its surroundings and make every decision on its own.</p></section>
+  <section><h2>How it works</h2><ol class="steps"><li><h3>It senses the walls</h3><p>Four <span class="term" tabindex="0" role="button" data-def="Time-of-Flight sensor. It sends out a pulse of light and times how long it takes to bounce back, which gives the distance to an object.">ToF</span> distance sensors measure how far the walls are. A <span class="term" tabindex="0" role="button" data-def="A switch that lets one connection talk to many identical parts, one at a time.">multiplexer</span> lets all four share one connection.</p></li><li><h3>It knows its direction and track marks</h3><p>An <span class="term" tabindex="0" role="button" data-def="A sensor that feels motion and tilt, like the one that rotates your phone screen.">IMU</span> tells the car how it is turning. A colour sensor spots the coloured stripes on the floor, which the car uses to count laps and recognise corners.</p></li><li><h3>It decides what to do</h3><p>A <span class="term" tabindex="0" role="button" data-def="A way of programming where the robot is always in exactly one mode, such as &#x27;following the wall&#x27; or &#x27;turning&#x27;, and switches modes when something happens.">state machine</span> running on an <span class="term" tabindex="0" role="button" data-def="A family of reliable microcontroller chips, popular in robots and industrial devices.">STM32</span> chip keeps the car in one clear mode at a time, such as following a wall or turning a corner, and switches mode when a sensor reports something new.</p></li><li><h3>It sees the obstacles</h3><p>The STM32 sends live data over <span class="term" tabindex="0" role="button" data-def="A simple wire connection that lets two chips send messages to each other.">UART</span> to a <span class="term" tabindex="0" role="button" data-def="A credit-card-sized computer that can run a full operating system, used here as the robot&#x27;s eyes.">Raspberry Pi</span> Zero 2W. The Pi runs <span class="term" tabindex="0" role="button" data-def="A free toolbox of programs that help computers understand camera images.">OpenCV</span> to find the coloured pillars and the parking space in the camera image.</p></li><li><h3>It drives</h3><p>Two <span class="term" tabindex="0" role="button" data-def="A small circuit that lets a weak chip control a strong motor.">motor driver</span> boards turn the decisions into wheel movement and steering.</p></li></ol></section>
+  <section><h2>What I did</h2><p>Lead engineer on a team project. I designed the electronics and wrote the main <span class="term" tabindex="0" role="button" data-def="The program stored inside a chip that tells the hardware what to do.">firmware</span>, including the wall-following and lap-counting logic.</p></section>
+  <section><h2>Tech used</h2><ul class="tags"><li>STM32F103 Blue Pill</li><li>VL53L0X ToF sensors</li><li>TCA9548A multiplexer</li><li>TCS34725 colour sensor</li><li>BMI160 IMU</li><li>DRV8833 / MX1508 drivers</li><li>Raspberry Pi Zero 2W</li><li>OpenCV</li></ul></section>
+  <section><h2>Results</h2><ul class='ticks'><li>2nd place at the WRO 2026 Nigeria national competition (Future Engineers category)</li></ul></section>
+  <section><h2>What I learned</h2><p>My first version used an ESP32-S3, but its motor-control timers conflicted with each other. I moved the whole design to an STM32 chip. Knowing when to change the platform instead of fighting it saved weeks. I also learned that most robot bugs are timing bugs, so I now log everything.</p></section>
+  
+  <nav class="pn" aria-label="More projects"><a href="../projects.html">All projects</a><a href="agropolybot.html">AgroPolyBot →</a></nav>
+</article>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <nav aria-label="Footer"><a href="../index.html">Home</a><a href="../projects.html">Projects</a><a href="../achievements.html">Achievements</a><a href="../certificates.html">Certificates</a><a href="../learning.html">Learning</a></nav>
+    <p>© <span id="yr">2026</span> Izahben. Embedded systems and robotics engineer from Nigeria.</p>
+  </div>
+</footer>
+</body>
+</html>

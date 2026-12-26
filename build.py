@@ -1,0 +1,328 @@
+#!/usr/bin/env python3
+"""Static site generator. Run: python3 build.py
+Reads /data/*.json, writes the HTML pages. Edit the JSON, then rebuild."""
+import json, re, sys
+from html import escape
+from pathlib import Path
+
+ROOT = Path(__file__).parent
+D = lambda n: json.loads((ROOT / "data" / n).read_text(encoding="utf-8"))
+SITE, GLOSS, PROJ, PAGES = D("site.json"), D("glossary.json"), D("projects.json"), D("pages.json")
+WARN = []
+
+ICONS = {
+    "robot": '<rect x="5" y="8" width="14" height="10" rx="2"/><path d="M12 4v4M9 13h.01M15 13h.01M3 12v3M21 12v3"/>',
+    "leaf": '<path d="M5 19c0-9 5-14 15-14 0 10-5 15-14 15M5 19l8-8"/>',
+    "sun": '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/>',
+    "eye": '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+    "wifi": '<path d="M2 9a15 15 0 0120 0M5 12.5a10 10 0 0114 0M8.5 16a5 5 0 017 0M12 19.5h.01"/>',
+    "lock": '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/>',
+    "chip": '<rect x="7" y="7" width="10" height="10" rx="1"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/>',
+    "pin": '<path d="M12 21s7-6.5 7-12a7 7 0 10-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/>',
+    "drop": '<path d="M12 3s6 6.5 6 11a6 6 0 01-12 0c0-4.5 6-11 6-11z"/>',
+    "plane": '<path d="M21 3L3 11l7 2 2 7 9-17z"/>',
+    "board": '<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h4M7 14h2M15 10h2M15 14h2"/>',
+    "drone": '<circle cx="5" cy="5" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M7 7l2 2M17 7l-2 2M7 17l2-2M17 17l-2-2"/>',
+    "code": '<path d="M8 8l-5 4 5 4M16 8l5 4-5 4M14 5l-4 14"/>',
+}
+
+def icon(name, cls="ico"):
+    return f'<svg class="{cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICONS.get(name, ICONS["chip"])}</svg>'
+
+def rich(text):
+    """Escape text, then turn [[term]] / [[term|shown]] into tap-to-explain terms."""
+    out = escape(text)
+    def sub(m):
+        key, _, shown = m.group(1).partition("|")
+        shown = shown or key
+        k = key.strip().lower()
+        d = GLOSS.get(k) or GLOSS.get(k.rstrip("s"))
+        if not d:
+            WARN.append(f"glossary term missing: {key}")
+            return shown
+        return f'<span class="term" tabindex="0" role="button" data-def="{escape(d, quote=True)}">{shown}</span>'
+    return re.sub(r"\[\[(.+?)\]\]", sub, out)
+
+def plain(text):
+    return re.sub(r"\[\[(.+?)\]\]", lambda m: m.group(1).partition("|")[2] or m.group(1), text)
+
+def find_files(folder, stem):
+    d = ROOT / "assets" / folder
+    return sorted(p.name for p in d.glob(f"{stem}*") if p.suffix.lower() in (".jpg", ".jpeg", ".png", ".webp"))
+
+NAME = SITE["name"]
+C = SITE["contact"]
+HAS_CONTACT = any(C.values())
+if not HAS_CONTACT:
+    WARN.append("site.json contact is empty: Contact page and nav button were NOT generated")
+NAV = [("index.html", "Home"), ("projects.html", "Projects"), ("achievements.html", "Achievements"),
+       ("certificates.html", "Certificates"), ("learning.html", "Learning")]
+if HAS_CONTACT:
+    NAV.append(("contact.html", "Contact"))
+
+FAV = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111'/%3E"
+       "%3Ctext x='16' y='22' font-family='Arial' font-size='18' font-weight='700' text-anchor='middle' fill='%23fff'%3E" + NAME[0] + "%3C/text%3E%3C/svg%3E")
+
+def page(fname, title, desc, body, depth=0, active=None, extra_head=""):
+    p = "../" * depth
+    nav = "".join(
+        f'<a href="{p}{h}"' + (' aria-current="page"' if h == active else "") + f">{t}</a>" for h, t in NAV)
+    base = SITE["base_url"].rstrip("/")
+    seo = ""
+    if base:
+        seo = (f'<link rel="canonical" href="{base}/{fname}">'
+               f'<meta property="og:url" content="{base}/{fname}">')
+        if (ROOT / "assets/img/og.jpg").exists():
+            seo += f'<meta property="og:image" content="{base}/assets/img/og.jpg">'
+    foot = "".join(f'<a href="{p}{h}">{t}</a>' for h, t in NAV)
+    full_title = f"{title} | {NAME}" if title != NAME else f"{NAME} | {SITE['tagline']}"
+    return f"""<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{escape(full_title)}</title>
+<meta name="description" content="{escape(desc, quote=True)}">
+<meta property="og:title" content="{escape(full_title, quote=True)}">
+<meta property="og:description" content="{escape(desc, quote=True)}">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#111111">
+<link rel="icon" href="{FAV}">
+{seo}{extra_head}
+<script>try{{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}}catch(e){{}}</script>
+<link rel="stylesheet" href="{p}assets/css/style.css">
+<script src="{p}assets/js/main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="{p}index.html">{escape(NAME)}</a>
+    <button class="burger" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span><span></span></button>
+    <nav id="nav" aria-label="Main">{nav}</nav>
+    <button class="theme" aria-label="Switch light or dark mode" title="Light / dark">◐</button>
+  </div>
+</header>
+<main id="main">
+{body}
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <nav aria-label="Footer">{foot}</nav>
+    <p>© <span id="yr">2026</span> {escape(NAME)}. {escape(SITE['tagline'])}.</p>
+  </div>
+</footer>
+</body>
+</html>"""
+
+def write(rel, html):
+    path = ROOT / rel
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(html, encoding="utf-8")
+
+def btn(href, label, kind=""):
+    return f'<a class="btn {kind}" href="{href}">{label}</a>'
+
+# ---------------- Home ----------------
+def home():
+    photo = ""
+    pf = find_files("img", "profile")
+    if pf:
+        photo = f'<img class="portrait" src="assets/img/{pf[0]}" alt="Portrait of {escape(NAME)}" width="360" height="360">'
+    else:
+        WARN.append("no assets/img/profile.jpg: Home page shows no photo")
+    chips = "".join(f"<li>{escape(c)}</li>" for c in SITE["chips"])
+    bio = "".join(f"<p>{escape(b)}</p>" for b in SITE["bio"])
+    btns = btn("projects.html", "See my projects", "primary") + btn("achievements.html", "See my achievements")
+    if HAS_CONTACT:
+        btns += btn("contact.html", "Contact me")
+    body = f"""<section class="hero wrap{' has-photo' if photo else ''}">
+  <div class="hero-text">
+    <p class="eyebrow">Hello, I am</p>
+    <h1>{escape(NAME)}</h1>
+    <p class="lead">{escape(SITE['tagline'])}</p>
+    {bio}
+    <ul class="chips" aria-label="Highlights">{chips}</ul>
+    <div class="actions">{btns}</div>
+  </div>
+  {photo}
+</section>
+<section class="band"><div class="wrap narrow">
+  <h2>My aim</h2>
+  <p class="big">{escape(SITE['aim'])}</p>
+</div></section>"""
+    write("index.html", page("index.html", NAME, SITE["description"], body, active="index.html"))
+
+# ---------------- Projects ----------------
+ORDER = ["Robotics", "AI", "IoT", "Aviation", "Agriculture", "Safety", "Software"]
+
+def card(pr):
+    tags = "".join(f"<li>{escape(t)}</li>" for t in pr["tech"][:4])
+    badge = f'<p class="badge-line">{escape(pr["badge"])}</p>' if pr["badge"] else ""
+    st = pr["status"].lower().replace(" ", "-")
+    return f"""<a class="card" href="projects/{pr['slug']}.html" data-cats="{' '.join(pr['cats'])}">
+  <div class="card-top">{icon(pr['icon'], 'ico big')}<span class="status s-{st}">{escape(pr['status'])}</span></div>
+  <h3>{escape(pr['name'])}</h3>
+  {badge}
+  <p>{rich(pr['oneliner'])}</p>
+  <ul class="tags">{tags}</ul>
+  <span class="more">Read the full story →</span>
+</a>"""
+
+def projects():
+    cats = [c for c in ORDER if any(c in p["cats"] for p in PROJ["projects"])]
+    filt = '<button class="chip-btn on" data-f="All">All</button>' + "".join(
+        f'<button class="chip-btn" data-f="{c}">{c}</button>' for c in cats)
+    cards = "".join(card(p) for p in PROJ["projects"])
+    side = "".join(
+        f"""<li class="mini">{icon(s['icon'])}<div><h3>{escape(s['name'])}</h3><p>{rich(s['line'])}</p><p class="tech">{escape(s['tech'])}</p></div></li>"""
+        for s in PROJ["side"])
+    n = len(PROJ["projects"])
+    body = f"""<section class="wrap">
+  <h1>Projects</h1>
+  <p class="lead">{n} main projects and a few smaller builds. Tap any card for the full explanation in plain language. Underlined words explain themselves when you tap them.</p>
+  <div class="filters" role="group" aria-label="Filter projects">{filt}</div>
+  <div class="grid" id="grid">{cards}</div>
+  <p class="empty" hidden>No projects in this group yet.</p>
+  <h2 class="sp">Smaller builds</h2>
+  <p>Quick experiments that sharpened my skills.</p>
+  <ul class="minis">{side}</ul>
+</section>"""
+    write("projects.html", page("projects.html", "Projects",
+        f"{n} engineering projects by {NAME}: robots, AI, IoT, aircraft and student-safety technology.", body, active="projects.html"))
+
+    plist = PROJ["projects"]
+    for i, pr in enumerate(plist):
+        steps = "".join(f"<li><h3>{escape(s['t'])}</h3><p>{rich(s['d'])}</p></li>" for s in pr["how"])
+        tech = "".join(f"<li>{escape(t)}</li>" for t in pr["tech"])
+        results = ""
+        if pr["results"]:
+            results = "<section><h2>Results</h2><ul class='ticks'>" + "".join(f"<li>{escape(r)}</li>" for r in pr["results"]) + "</ul></section>"
+        gallery = ""
+        imgs = find_files("img", pr["slug"])
+        if imgs:
+            gallery = "<section><h2>Photos</h2><div class='gallery'>" + "".join(
+                f'<img loading="lazy" src="../assets/img/{im}" alt="{escape(pr["name"])} photo {k+1}">' for k, im in enumerate(imgs)) + "</div></section>"
+        links = ""
+        if pr["links"]:
+            links = "<section><h2>Links</h2><div class='actions'>" + "".join(
+                btn(escape(l["url"], quote=True), escape(l["label"])) for l in pr["links"]) + "</div></section>"
+        badge = f'<span class="status s-badge">{escape(pr["badge"])}</span>' if pr["badge"] else ""
+        prev = plist[i - 1] if i > 0 else None
+        nxt = plist[i + 1] if i < len(plist) - 1 else None
+        pn = ""
+        if prev: pn += f'<a href="{prev["slug"]}.html">← {escape(prev["name"])}</a>'
+        pn += '<a href="../projects.html">All projects</a>'
+        if nxt: pn += f'<a href="{nxt["slug"]}.html">{escape(nxt["name"])} →</a>'
+        st = pr["status"].lower().replace(" ", "-")
+        body = f"""<article class="wrap narrow proj">
+  <p class="crumb"><a href="../projects.html">← All projects</a></p>
+  <div class="proj-head">{icon(pr['icon'], 'ico huge')}<div>
+    <h1>{escape(pr['name'])}</h1>
+    <p><span class="status s-{st}">{escape(pr['status'])}</span> {badge}</p></div></div>
+  <section><h2>In one sentence</h2><p class="big">{rich(pr['oneliner'])}</p></section>
+  <section><h2>The problem</h2><p>{rich(pr['problem'])}</p></section>
+  <section><h2>How it works</h2><ol class="steps">{steps}</ol></section>
+  <section><h2>What I did</h2><p>{rich(pr['role'])}</p></section>
+  <section><h2>Tech used</h2><ul class="tags">{tech}</ul></section>
+  {results}
+  <section><h2>What I learned</h2><p>{rich(pr['learned'])}</p></section>
+  {gallery}{links}
+  <nav class="pn" aria-label="More projects">{pn}</nav>
+</article>"""
+        write(f"projects/{pr['slug']}.html", page(f"projects/{pr['slug']}.html", pr["name"],
+            plain(pr["oneliner"]), body, depth=1, active="projects.html"))
+
+# ---------------- Achievements ----------------
+def achievements():
+    items = ""
+    for a in PAGES["achievements"]:
+        when = f'<span class="when">{escape(a["when"])}</span>' if a["when"] else ""
+        link = f' <a href="projects/{a["project"]}.html">See the project →</a>' if a["project"] else ""
+        items += f"<li>{when}<h3>{escape(a['title'])}</h3><p>{escape(a['text'])}{link}</p></li>"
+    body = f"""<section class="wrap narrow"><h1>Achievements</h1>
+<p class="lead">Competitions, prizes and milestones, in order of importance.</p>
+<ol class="timeline">{items}</ol></section>"""
+    write("achievements.html", page("achievements.html", "Achievements",
+        f"Competition results and milestones of {NAME}.", body, active="achievements.html"))
+
+# ---------------- Certificates ----------------
+def certs():
+    cards = ""
+    missing = []
+    groups = sorted({c["group"] for c in PAGES["certs"]})
+    for c in PAGES["certs"]:
+        img = find_files("certs", c["id"])
+        meta = f"<p class='tech'>{escape(c['issuer'])} · {escape(c['year'])}</p>"
+        if img:
+            cards += f"""<figure class="cert" data-g="{escape(c['group'])}"><button class="cert-open" data-src="assets/certs/{img[0]}" data-alt="{escape(c['title'], quote=True)}">
+<img loading="lazy" src="assets/certs/{img[0]}" alt="Certificate: {escape(c['title'], quote=True)}"></button>
+<figcaption><h3>{escape(c['title'])}</h3>{meta}</figcaption></figure>"""
+        else:
+            missing.append(c["id"])
+            cards += f"""<figure class="cert text" data-g="{escape(c['group'])}"><figcaption><h3>{escape(c['title'])}</h3>{meta}</figcaption></figure>"""
+    if missing:
+        WARN.append("certificate images missing (add assets/certs/<id>.jpg): " + ", ".join(missing))
+    filt = ""
+    if len(groups) > 1:
+        filt = '<div class="filters"><button class="chip-btn on" data-g="All">All</button>' + "".join(
+            f'<button class="chip-btn" data-g="{escape(g)}">{escape(g)}</button>' for g in groups) + "</div>"
+    body = f"""<section class="wrap"><h1>Certificates</h1>
+<p class="lead">Proof of the work. Tap a certificate to see it full size.</p>{filt}
+<div class="certs" id="certs">{cards}</div>
+<dialog id="lb"><button class="close" aria-label="Close">✕</button><img alt=""></dialog></section>"""
+    write("certificates.html", page("certificates.html", "Certificates",
+        f"Certificates and competition awards of {NAME}.", body, active="certificates.html"))
+
+# ---------------- Learning ----------------
+def learning():
+    names = {p["slug"]: p["name"] for p in PROJ["projects"]}
+    cards = ""
+    for l in PAGES["learning"]:
+        links = " ".join(f'<a class="pill" href="projects/{s}.html">{escape(names[s])}</a>' for s in l["projects"])
+        lv = l["level"].lower().replace(" ", "-")
+        cards += f"""<article class="lcard"><div class="lhead"><h3>{escape(l['area'])}</h3><span class="status s-{lv}">{escape(l['level'])}</span></div>
+<dl><dt>Why I am learning it</dt><dd>{escape(l['why'])}</dd>
+<dt>What I have done with it</dt><dd>{escape(l['so_far'])}</dd>
+<dt>What is next</dt><dd>{escape(l['next'])}</dd></dl>
+<p class="pills">{links}</p></article>"""
+    now = "".join(f"<li>{escape(n)}</li>" for n in PAGES["now"])
+    body = f"""<section class="wrap"><h1>What I am learning</h1>
+<p class="lead">Engineering never stops. This is where my attention is going.</p>
+<div class="band-box"><h2>Right now</h2><ul class="ticks">{now}</ul></div>
+<div class="lgrid">{cards}</div></section>"""
+    write("learning.html", page("learning.html", "Learning",
+        f"Fields {NAME} is learning: electronics, embedded systems, IoT, aviation and AI.", body, active="learning.html"))
+
+# ---------------- Contact ----------------
+def contact():
+    if not HAS_CONTACT:
+        return
+    rows = ""
+    if C["email"]: rows += btn(f"mailto:{escape(C['email'], quote=True)}", "Email me", "primary")
+    for key, label in (("github", "GitHub"), ("linkedin", "LinkedIn"), ("instagram", "Instagram")):
+        if C[key]: rows += btn(escape(C[key], quote=True), label)
+    if C["whatsapp"]: rows += btn(f"https://wa.me/{re.sub(r'[^0-9]', '', C['whatsapp'])}", "WhatsApp")
+    form = ""
+    if SITE["formspree"]:
+        form = f"""<h2 class="sp">Or send a message here</h2>
+<form class="form" action="{escape(SITE['formspree'], quote=True)}" method="POST">
+<label>Your name<input name="name" required></label>
+<label>Your email<input type="email" name="email" required></label>
+<label>Message<textarea name="message" rows="5" required></textarea></label>
+<button class="btn primary" type="submit">Send</button></form>"""
+    body = f"""<section class="wrap narrow"><h1>Contact</h1>
+<p class="lead">Want to collaborate, hire me or ask about a project? Reach me here.</p>
+<div class="actions">{rows}</div>{form}</section>"""
+    write("contact.html", page("contact.html", "Contact", f"Contact {NAME}.", body, active="contact.html"))
+
+def notfound():
+    body = """<section class="wrap narrow"><h1>Page not found</h1>
+<p class="lead">That page does not exist. Try one of the buttons in the menu.</p>
+<div class="actions"><a class="btn primary" href="/index.html">Go home</a></div></section>"""
+    write("404.html", page("404.html", "Page not found", "Page not found.", body))
+
+home(); projects(); achievements(); certs(); learning(); contact(); notfound()
+print(f"Built {len(list(ROOT.rglob('*.html')))} pages.")
+for w in sorted(set(WARN)):
+    print("WARNING:", w)

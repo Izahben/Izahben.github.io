@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SafeSpace CSI | Izahben</title>
+<meta name="description" content="Uses ordinary Wi-Fi signals to tell whether a person is in a room, with no camera.">
+<meta property="og:title" content="SafeSpace CSI | Izahben">
+<meta property="og:description" content="Uses ordinary Wi-Fi signals to tell whether a person is in a room, with no camera.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#111111">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='18' font-weight='700' text-anchor='middle' fill='%23fff'%3EI%3C/text%3E%3C/svg%3E">
+<link rel="canonical" href="https://izahben.github.io/projects/safespace-csi.html"><meta property="og:url" content="https://izahben.github.io/projects/safespace-csi.html">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../assets/css/style.css">
+<script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="../index.html">Izahben</a>
+    <button class="burger" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span><span></span></button>
+    <nav id="nav" aria-label="Main"><a href="../index.html">Home</a><a href="../projects.html" aria-current="page">Projects</a><a href="../achievements.html">Achievements</a><a href="../certificates.html">Certificates</a><a href="../learning.html">Learning</a></nav>
+    <button class="theme" aria-label="Switch light or dark mode" title="Light / dark">◐</button>
+  </div>
+</header>
+<main id="main">
+<article class="wrap narrow proj">
+  <p class="crumb"><a href="../projects.html">← All projects</a></p>
+  <div class="proj-head"><svg class="ico huge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9a15 15 0 0120 0M5 12.5a10 10 0 0114 0M8.5 16a5 5 0 017 0M12 19.5h.01"/></svg><div>
+    <h1>SafeSpace CSI</h1>
+    <p><span class="status s-completed">Completed</span> <span class="status s-badge">FutureHacks submission</span></p></div></div>
+  <section><h2>In one sentence</h2><p class="big">Uses ordinary Wi-Fi signals to tell whether a person is in a room, with no camera.</p></section>
+  <section><h2>The problem</h2><p>Cameras can detect people, but they raise privacy concerns and need light. A system that detects presence without capturing any pictures is more private and works in the dark.</p></section>
+  <section><h2>How it works</h2><ol class="steps"><li><h3>Wi-Fi fills the room</h3><p>Every <span class="term" tabindex="0" role="button" data-def="The wireless network used by phones and laptops.">Wi-Fi</span> signal bounces off walls, furniture and people.</p></li><li><h3>The chip listens closely</h3><p>An <span class="term" tabindex="0" role="button" data-def="A tiny, cheap computer on a single chip with built-in Wi-Fi and Bluetooth. Used inside many smart gadgets.">ESP32</span> reads the <span class="term" tabindex="0" role="button" data-def="Channel State Information. Details about how a Wi-Fi signal travels and bounces around a room. When a person moves, the pattern changes.">CSI</span>, a detailed fingerprint of how the signal arrived.</p></li><li><h3>A person changes the fingerprint</h3><p>When someone is in the room or moves, the fingerprint changes in a recognisable way.</p></li><li><h3>The system decides</h3><p>Software compares the signal pattern with an empty room and reports whether a human is present.</p></li></ol></section>
+  <section><h2>What I did</h2><p>Built the whole project.</p></section>
+  <section><h2>Tech used</h2><ul class="tags"><li>ESP32</li><li>Wi-Fi CSI</li><li>Signal processing</li></ul></section>
+  <section><h2>Results</h2><ul class='ticks'><li>Submitted to FutureHacks</li></ul></section>
+  <section><h2>What I learned</h2><p>Wi-Fi signals are noisy. I learned that detecting a change is easier than measuring an absolute value, and that filtering the data matters more than the detection rule.</p></section>
+  
+  <nav class="pn" aria-label="More projects"><a href="safesight-ai.html">← SafeSight AI</a><a href="../projects.html">All projects</a><a href="rfid-voice-lock.html">RFID Voice Lock →</a></nav>
+</article>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <nav aria-label="Footer"><a href="../index.html">Home</a><a href="../projects.html">Projects</a><a href="../achievements.html">Achievements</a><a href="../certificates.html">Certificates</a><a href="../learning.html">Learning</a></nav>
+    <p>© <span id="yr">2026</span> Izahben. Embedded systems and robotics engineer from Nigeria.</p>
+  </div>
+</footer>
+</body>
+</html>

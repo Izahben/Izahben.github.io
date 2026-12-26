@@ -1,0 +1,277 @@
+{
+  "projects": [
+    {
+      "slug": "devla-robot",
+      "name": "DEVLA",
+      "status": "Completed",
+      "badge": "2nd place, WRO 2026 Nigeria",
+      "cats": ["Robotics"],
+      "icon": "robot",
+      "oneliner": "A self-driving robot car that drives laps around a track, avoids obstacles and parks by itself.",
+      "problem": "The World Robot Olympiad Future Engineers challenge asks student teams to build a small car that drives itself with no remote control. It must follow a walled track, count its laps, steer around coloured pillars and finally park. The car has to read its surroundings and make every decision on its own.",
+      "how": [
+        {"t": "It senses the walls", "d": "Four [[ToF]] distance sensors measure how far the walls are. A [[multiplexer]] lets all four share one connection."},
+        {"t": "It knows its direction and track marks", "d": "An [[IMU]] tells the car how it is turning. A colour sensor spots the coloured stripes on the floor, which the car uses to count laps and recognise corners."},
+        {"t": "It decides what to do", "d": "A [[state machine]] running on an [[STM32]] chip keeps the car in one clear mode at a time, such as following a wall or turning a corner, and switches mode when a sensor reports something new."},
+        {"t": "It sees the obstacles", "d": "The STM32 sends live data over [[UART]] to a [[Raspberry Pi]] Zero 2W. The Pi runs [[OpenCV]] to find the coloured pillars and the parking space in the camera image."},
+        {"t": "It drives", "d": "Two [[motor driver]] boards turn the decisions into wheel movement and steering."}
+      ],
+      "role": "Lead engineer on a team project. I designed the electronics and wrote the main [[firmware]], including the wall-following and lap-counting logic.",
+      "tech": ["STM32F103 Blue Pill", "VL53L0X ToF sensors", "TCA9548A multiplexer", "TCS34725 colour sensor", "BMI160 IMU", "DRV8833 / MX1508 drivers", "Raspberry Pi Zero 2W", "OpenCV"],
+      "results": ["2nd place at the WRO 2026 Nigeria national competition (Future Engineers category)"],
+      "learned": "My first version used an ESP32-S3, but its motor-control timers conflicted with each other. I moved the whole design to an STM32 chip. Knowing when to change the platform instead of fighting it saved weeks. I also learned that most robot bugs are timing bugs, so I now log everything.",
+      "links": []
+    },
+    {
+      "slug": "agropolybot",
+      "name": "AgroPolyBot",
+      "status": "Completed",
+      "badge": "1st place, Battle of the Bots Nigeria, ₦1,000,000",
+      "cats": ["Agriculture", "Robotics"],
+      "icon": "leaf",
+      "oneliner": "A machine that turns [[cassava starch]] into biodegradable plastic.",
+      "problem": "Plastic waste is a big problem and normal plastic takes hundreds of years to break down. Cassava is grown all over Nigeria and is rich in starch, which can be used to make a [[bioplastic]] that breaks down naturally. The goal was to automate that process so it is repeatable and does not depend on guesswork.",
+      "how": [
+        {"t": "The idea", "d": "Starch from cassava can be mixed with other ingredients and heated until it forms a flexible, plastic-like material. Doing this by hand gives uneven results."},
+        {"t": "Automation", "d": "AgroPolyBot uses an [[ESP32-S3]] controller with motor drivers and [[relays]] to run the steps of the process in the right order, and a [[dashboard]] so the operator can watch and control it."},
+        {"t": "The outcome", "d": "A small production unit that shows how a local crop can become an alternative to petroleum plastic."}
+      ],
+      "role": "Lead engineer. This was a team project, and I led the electronics and control firmware.",
+      "tech": ["ESP32-S3", "DRV8833 motor drivers", "Relays", "Web dashboard"],
+      "results": ["1st place at Battle of the Bots 2.0, Nigeria", "Prize of ₦1,000,000"],
+      "learned": "Competition projects fail on reliability, not ideas. I learned to test the full cycle many times, add safe defaults when something goes wrong, and keep the control interface simple enough for a judge to operate in minutes.",
+      "links": []
+    },
+    {
+      "slug": "spaar",
+      "name": "SPAAR",
+      "status": "Completed",
+      "badge": "Solar-Powered AI Agricultural Robot",
+      "cats": ["Agriculture", "Robotics", "AI"],
+      "icon": "sun",
+      "oneliner": "A solar-powered farm robot that uses AI to help farmers with their work.",
+      "problem": "Farming is physical, repetitive work, and many farms cannot afford fuel or expensive machines. A robot that runs on sunshine and can make simple decisions with AI lowers the cost and the workload.",
+      "how": [
+        {"t": "Powered by the sun", "d": "Solar panels charge the robot's battery, so it needs no fuel and no mains electricity."},
+        {"t": "It thinks for itself", "d": "An [[AI model]] helps the robot decide what to do with the information it senses."},
+        {"t": "It does farm tasks", "d": "The robot is built to carry out agricultural tasks for the farmer."}
+      ],
+      "role": "Designed and built the robot.",
+      "tech": ["Solar power", "AI", "Embedded electronics"],
+      "results": [],
+      "learned": "Designing around power is different from designing around features. Every sensor and motor has to be justified by how much sunshine energy it costs.",
+      "links": []
+    },
+    {
+      "slug": "safesight-ai",
+      "name": "SafeSight AI",
+      "status": "Completed",
+      "badge": "FutureHacks submission",
+      "cats": ["AI", "Safety", "IoT"],
+      "icon": "eye",
+      "oneliner": "A car system that watches the driver's face and warns when they are getting sleepy.",
+      "problem": "Drowsy driving causes serious road accidents, and ordinary non-self-driving cars have no protection against it. Many drivers, especially on long journeys, do not realise how tired they are until it is too late.",
+      "how": [
+        {"t": "A camera watches the driver", "d": "A camera points at the driver's face while the car is moving."},
+        {"t": "The face is mapped", "d": "[[MediaPipe]] finds the face and its key points, such as the eyes and mouth, many times per second."},
+        {"t": "An AI judges alertness", "d": "An [[AI model]] studies how the face is changing and decides whether the driver looks drowsy."},
+        {"t": "The car reacts", "d": "If the driver seems drowsy, an [[ESP32]] in the car triggers a warning to wake them up."}
+      ],
+      "role": "Built the system and the hardware warning side.",
+      "tech": ["MediaPipe", "AI model", "ESP32", "Camera"],
+      "results": ["Submitted to FutureHacks"],
+      "learned": "A safety system must be fast and must not cry wolf. I learned to balance sensitivity against false alarms, because a driver who gets false warnings will switch the system off.",
+      "links": []
+    },
+    {
+      "slug": "safespace-csi",
+      "name": "SafeSpace CSI",
+      "status": "Completed",
+      "badge": "FutureHacks submission",
+      "cats": ["IoT", "AI", "Safety"],
+      "icon": "wifi",
+      "oneliner": "Uses ordinary Wi-Fi signals to tell whether a person is in a room, with no camera.",
+      "problem": "Cameras can detect people, but they raise privacy concerns and need light. A system that detects presence without capturing any pictures is more private and works in the dark.",
+      "how": [
+        {"t": "Wi-Fi fills the room", "d": "Every [[Wi-Fi]] signal bounces off walls, furniture and people."},
+        {"t": "The chip listens closely", "d": "An [[ESP32]] reads the [[CSI]], a detailed fingerprint of how the signal arrived."},
+        {"t": "A person changes the fingerprint", "d": "When someone is in the room or moves, the fingerprint changes in a recognisable way."},
+        {"t": "The system decides", "d": "Software compares the signal pattern with an empty room and reports whether a human is present."}
+      ],
+      "role": "Built the whole project.",
+      "tech": ["ESP32", "Wi-Fi CSI", "Signal processing"],
+      "results": ["Submitted to FutureHacks"],
+      "learned": "Wi-Fi signals are noisy. I learned that detecting a change is easier than measuring an absolute value, and that filtering the data matters more than the detection rule.",
+      "links": []
+    },
+    {
+      "slug": "rfid-voice-lock",
+      "name": "RFID Voice Lock",
+      "status": "Completed",
+      "badge": "",
+      "cats": ["Safety", "IoT"],
+      "icon": "lock",
+      "oneliner": "A door lock that reads an access card and speaks the result out loud.",
+      "problem": "Keys get lost and copied. A card lock is safer, and a spoken response tells the user clearly whether access was granted, which is useful for people who cannot see a small light.",
+      "how": [
+        {"t": "Tap the card", "d": "The user holds an [[RFID]] card near the reader."},
+        {"t": "The chip checks the card", "d": "The controller compares the card's number with its list of allowed cards."},
+        {"t": "The lock answers", "d": "If the card is allowed, the lock opens. A recorded voice message says whether access was granted or denied."}
+      ],
+      "role": "Designed, wired and programmed the lock.",
+      "tech": ["RFID reader", "Microcontroller", "Audio output"],
+      "results": [],
+      "learned": "Good feedback is part of security. A clear voice message tells honest users what happened and makes mistakes obvious.",
+      "links": []
+    },
+    {
+      "slug": "on-device-ai",
+      "name": "AI on a tiny chip",
+      "status": "Completed",
+      "badge": "",
+      "cats": ["AI", "IoT"],
+      "icon": "chip",
+      "oneliner": "Small AI models running directly on an ESP32, with no internet or cloud.",
+      "problem": "Most AI needs a powerful computer or an internet connection. Many real places, such as farms, vehicles and rural schools, have neither. [[On-device AI]] works anywhere.",
+      "how": [
+        {"t": "Train a small model", "d": "Models are trained on a computer using tools such as [[Edge Impulse]] and then shrunk to fit a tiny chip."},
+        {"t": "Run it on the chip", "d": "The model runs on an [[ESP32-CAM]] and analyses camera frames by itself."},
+        {"t": "Stream and detect", "d": "One build streams live video using [[MJPEG]] while detecting humans in the frame."}
+      ],
+      "role": "Trained, optimised and deployed the models.",
+      "tech": ["ESP32-CAM", "Edge Impulse", "MJPEG streaming"],
+      "results": [],
+      "learned": "Memory is the main limit on small chips. I learned to simplify models, reduce image sizes and measure speed before adding features.",
+      "links": []
+    },
+    {
+      "slug": "gps-student-tracker",
+      "name": "Student GPS Belt Tracker",
+      "status": "Prototype",
+      "badge": "Built for student safety",
+      "cats": ["Safety", "IoT"],
+      "icon": "pin",
+      "oneliner": "A belt that lets parents and schools see where a child is, built because of insecurity in Nigeria.",
+      "problem": "Insecurity in parts of Nigeria, including kidnappings, has made it dangerous for students to travel to and from school. Parents and schools need to know quickly where a student is. Existing tracking devices are expensive and often depend on Wi-Fi that does not exist in rural areas.",
+      "how": [
+        {"t": "The belt finds its position", "d": "A [[GPS]] module works out the student's exact location."},
+        {"t": "First idea: Wi-Fi", "d": "My first design sent the location over [[Wi-Fi]]. I realised that it would not work in rural areas where there is no Wi-Fi."},
+        {"t": "Improved design: mobile network", "d": "I added a [[SIM800L]] module that uses a normal mobile SIM card, so the location can be sent from almost anywhere with phone coverage."},
+        {"t": "Parents see the location", "d": "The location arrives in real time so a parent or school can check it."}
+      ],
+      "role": "Identified the problem, designed the system and fixed the connectivity gap.",
+      "tech": ["GPS module", "SIM800L", "Microcontroller", "Wearable form"],
+      "results": [],
+      "learned": "Testing my own design honestly exposed the weakness. A technically neat solution is useless if it ignores where people actually live. The cellular version was a better answer to the real problem.",
+      "links": []
+    },
+    {
+      "slug": "aquacheck",
+      "name": "AquaCheck",
+      "status": "Completed",
+      "badge": "Stockholm Junior Water Prize 2026 entry",
+      "cats": ["IoT", "Agriculture"],
+      "icon": "drop",
+      "oneliner": "A low-cost device that tests water quality and shows if it meets WHO safety limits.",
+      "problem": "Millions of people drink water without knowing if it is safe. Laboratory tests are slow and expensive, and many communities cannot reach a lab. A cheap device that gives an instant reading helps people act quickly.",
+      "how": [
+        {"t": "Three measurements", "d": "Sensors measure [[pH]], [[TDS]] and [[turbidity]], which together give a good first picture of water quality."},
+        {"t": "Accurate readings", "d": "An [[ADS1115]] converter reads the small sensor signals precisely, and I calibrated every sensor against known reference values."},
+        {"t": "A dashboard explains the result", "d": "A web dashboard compares each reading with [[WHO]] drinking-water guidelines and shows in plain language whether the water looks safe."}
+      ],
+      "role": "Built the hardware, calibrated the sensors and built the dashboard.",
+      "tech": ["ESP32", "ADS1115", "pH, TDS and turbidity sensors", "Web dashboard"],
+      "results": ["Entered for the Stockholm Junior Water Prize 2026"],
+      "learned": "A cheap sensor is only useful after calibration. Most of the work was not wiring, it was proving that the numbers were trustworthy.",
+      "links": []
+    },
+    {
+      "slug": "fixed-wing-aircraft",
+      "name": "Fixed-wing aircraft",
+      "status": "Completed",
+      "badge": "Two aircraft built",
+      "cats": ["Aviation"],
+      "icon": "plane",
+      "oneliner": "Two radio-controlled planes I designed and built myself, with my own radio system.",
+      "problem": "I want to understand how flight really works, so I chose to build aircraft from scratch instead of buying a ready-to-fly kit.",
+      "how": [
+        {"t": "Design the wing", "d": "I generated printable [[Clark Y]] [[airfoil]] templates for a 150 mm [[chord]] and tested modified profiles with my own target thicknesses."},
+        {"t": "Build the airframe", "d": "The planes are built from foam with a [[brushless motor]] and an [[ESC]] for power."},
+        {"t": "Build the radio link", "d": "I made my own transmitter and receiver. An ESP32-S3 sends commands and an Arduino Nano receives them using [[NRF24L01]] radio chips."},
+        {"t": "Test safely", "d": "I wrote USB [[HID]] gamepad firmware so the transmitter works as a controller in a flight simulator before I risk a real aircraft."}
+      ],
+      "role": "Designed, built and tested everything.",
+      "tech": ["Clark Y airfoil", "Brushless motor + ESC", "ESP32-S3", "Arduino Nano", "NRF24L01+PA+LNA"],
+      "results": ["Two aircraft built"],
+      "learned": "Printing a template at the wrong scale (22 cm instead of 15 cm) taught me to always check dimensions on paper before cutting. Silent failures in the radio code taught me to always report errors out loud.",
+      "links": []
+    },
+    {
+      "slug": "kobai",
+      "name": "Kobai",
+      "status": "Completed",
+      "badge": "40 cm wingspan",
+      "cats": ["Aviation", "IoT"],
+      "icon": "plane",
+      "oneliner": "A palm-sized plane that you fly from your phone over Wi-Fi.",
+      "problem": "Most RC planes need a special transmitter. I wanted to see if an ordinary phone could be the controller.",
+      "how": [
+        {"t": "The plane makes its own Wi-Fi", "d": "An [[ESP32-C3]] in [[AP mode]] creates a Wi-Fi network that the phone joins."},
+        {"t": "A web page is the remote", "d": "Opening a web page on the phone shows two virtual joysticks."},
+        {"t": "Sticks move the plane", "d": "The left stick controls throttle. The right stick controls the [[elevator]] and [[aileron]] [[servos]]. Servo angles are adjustable in software."}
+      ],
+      "role": "Designed, built and programmed the plane and its phone controller.",
+      "tech": ["ESP32-C3", "Web joystick interface", "Servos", "40 cm wingspan"],
+      "results": [],
+      "learned": "Wi-Fi control adds delay. I am exploring lighter web libraries to make the controls feel instant.",
+      "links": []
+    },
+    {
+      "slug": "gamma",
+      "name": "GAMMA",
+      "status": "In progress",
+      "badge": "DEVLA Technologies",
+      "cats": ["AI", "IoT"],
+      "icon": "board",
+      "oneliner": "A voice-enabled board that connects real devices to AI.",
+      "problem": "Connecting hardware to AI is harder than it should be. Setups are scattered across separate platforms, and each one has its own rules. GAMMA aims to bring the voice assistant, the hardware and the cloud together in one simple system.",
+      "how": [
+        {"t": "A custom board", "d": "I designed my own [[PCB]] around an [[ESP32-S3]] with a microphone, speaker amplifier, small OLED screen, indicator light and battery monitor."},
+        {"t": "A web platform", "d": "A companion website lets you see and control devices, talk to the AI and manage pins."},
+        {"t": "Safe AI control", "d": "The AI controls devices using structured commands that the website and the firmware both check. A command that was accepted is never treated as proof that it worked. The system only reports success once the result is verified."}
+      ],
+      "role": "Founder and sole designer of the board, firmware and platform.",
+      "tech": ["ESP32-S3 N16R8", "INMP441 microphone", "MAX98357A amplifier", "SSD1306 OLED", "Custom PCB", "MQTT"],
+      "results": [],
+      "learned": "Separating 'the command was sent' from 'the thing actually happened' is the core of reliable IoT. I design around that rule now.",
+      "links": []
+    },
+    {
+      "slug": "drone-firmware",
+      "name": "Beginner-friendly drone firmware",
+      "status": "In progress",
+      "badge": "",
+      "cats": ["Aviation", "Software"],
+      "icon": "drone",
+      "oneliner": "Flight software written from scratch so that anyone can build a stable, low-cost drone.",
+      "problem": "FPV flight controllers, radios and goggles are expensive for beginners, and tuning a drone usually means hand-tuning [[PID]] settings. I want to make building a drone cheaper and easier.",
+      "how": [
+        {"t": "Flash, configure, fly", "d": "The goal is a Betaflight-style experience: flash the firmware, choose your parts, pair the transmitter and fly with automatic stabilisation."},
+        {"t": "Choose your parts", "d": "Users will be able to pick the sensor (BMI160, MPU6500, MPU6050 and others), the microcontroller and the pin layout."},
+        {"t": "Cheap radio", "d": "It works with the low-cost [[NRF24L01]] radio instead of expensive FPV gear. Advanced users can still tune the [[PID]] values."}
+      ],
+      "role": "Sole developer.",
+      "tech": ["C++", "NRF24L01", "Selectable IMU", "Flight control"],
+      "results": [],
+      "learned": "Currently learning flight dynamics, sensor fusion and how to make complex engineering feel simple for beginners.",
+      "links": []
+    }
+  ],
+  "side": [
+    {"name": "Motor-speed web controller", "icon": "code", "line": "Control motor speed from a phone browser using a vertical joystick.", "tech": "ESP32-C3, ESPAsyncWebServer, JSON"},
+    {"name": "WhatsApp Bible bot", "icon": "code", "line": "A [[WhatsApp bot]] that finds and completes Bible verses using a custom KJV text collection.", "tech": "JavaScript, whatsapp-web.js, OpenAI API"},
+    {"name": "ESP32 mini arcade games", "icon": "board", "line": "Small games on a tiny OLED screen: Road Dash, Flappy Box and a Pong-style game.", "tech": "ESP32, SSD1306 OLED"},
+    {"name": "Board-to-board messaging", "icon": "chip", "line": "Demos of two ESP32 boards talking to each other over a wire using [[UART]].", "tech": "ESP32, UART"},
+    {"name": "Bluetooth control panel", "icon": "wifi", "line": "A breadboard project controlled over [[BLE]] with a web interface that logs activity in the browser.", "tech": "BLE, JavaScript, IndexedDB"}
+  ]
+}

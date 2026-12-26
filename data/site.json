@@ -1,0 +1,25 @@
+{
+  "name": "Izahben",
+  "tagline": "Embedded systems and robotics engineer from Nigeria",
+  "base_url": "https://izahben.github.io",
+  "description": "Portfolio of Izahben, an embedded systems and robotics engineer from Nigeria. Robots, AI on small chips, IoT, aircraft and student-safety technology.",
+  "bio": [
+    "I am an engineer from Nigeria. I build small computers that sense the world and act on it: robots that drive themselves, chips that run AI, and machines that fly.",
+    "I love taking a real problem, like a sleepy driver, a farmer with too much work, or a child walking home in an unsafe area, and building something that helps."
+  ],
+  "chips": [
+    "Founder, DEVLA Technologies",
+    "WRO 2026 Nigeria: 2nd place",
+    "Battle of the Bots Nigeria: 1st place",
+    "WRO 2025 International Final, Singapore"
+  ],
+  "aim": "Build technology that solves real problems in Nigeria and beyond, starting with robots, safety systems and AI that runs on low-cost hardware.",
+  "contact": {
+    "email": "",
+    "github": "",
+    "linkedin": "",
+    "whatsapp": "",
+    "instagram": ""
+  },
+  "formspree": ""
+}

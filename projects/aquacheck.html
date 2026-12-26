@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AquaCheck | Izahben</title>
+<meta name="description" content="A low-cost device that tests water quality and shows if it meets WHO safety limits.">
+<meta property="og:title" content="AquaCheck | Izahben">
+<meta property="og:description" content="A low-cost device that tests water quality and shows if it meets WHO safety limits.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#111111">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='18' font-weight='700' text-anchor='middle' fill='%23fff'%3EI%3C/text%3E%3C/svg%3E">
+<link rel="canonical" href="https://izahben.github.io/projects/aquacheck.html"><meta property="og:url" content="https://izahben.github.io/projects/aquacheck.html">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../assets/css/style.css">
+<script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="../index.html">Izahben</a>
+    <button class="burger" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span><span></span></button>
+    <nav id="nav" aria-label="Main"><a href="../index.html">Home</a><a href="../projects.html" aria-current="page">Projects</a><a href="../achievements.html">Achievements</a><a href="../certificates.html">Certificates</a><a href="../learning.html">Learning</a></nav>
+    <button class="theme" aria-label="Switch light or dark mode" title="Light / dark">◐</button>
+  </div>
+</header>
+<main id="main">
+<article class="wrap narrow proj">
+  <p class="crumb"><a href="../projects.html">← All projects</a></p>
+  <div class="proj-head"><svg class="ico huge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 01-12 0c0-4.5 6-11 6-11z"/></svg><div>
+    <h1>AquaCheck</h1>
+    <p><span class="status s-completed">Completed</span> <span class="status s-badge">Stockholm Junior Water Prize 2026 entry</span></p></div></div>
+  <section><h2>In one sentence</h2><p class="big">A low-cost device that tests water quality and shows if it meets WHO safety limits.</p></section>
+  <section><h2>The problem</h2><p>Millions of people drink water without knowing if it is safe. Laboratory tests are slow and expensive, and many communities cannot reach a lab. A cheap device that gives an instant reading helps people act quickly.</p></section>
+  <section><h2>How it works</h2><ol class="steps"><li><h3>Three measurements</h3><p>Sensors measure <span class="term" tabindex="0" role="button" data-def="A number that tells how acidic or alkaline water is. 7 is neutral.">pH</span>, <span class="term" tabindex="0" role="button" data-def="Total Dissolved Solids. How much dissolved material, such as salts and minerals, is in the water.">TDS</span> and <span class="term" tabindex="0" role="button" data-def="How cloudy water is. Cloudy water often carries dirt or germs.">turbidity</span>, which together give a good first picture of water quality.</p></li><li><h3>Accurate readings</h3><p>An <span class="term" tabindex="0" role="button" data-def="A precise converter that turns small analog voltages from sensors into numbers a chip can read.">ADS1115</span> converter reads the small sensor signals precisely, and I calibrated every sensor against known reference values.</p></li><li><h3>A dashboard explains the result</h3><p>A web dashboard compares each reading with <span class="term" tabindex="0" role="button" data-def="World Health Organization. It publishes safety limits for drinking water.">WHO</span> drinking-water guidelines and shows in plain language whether the water looks safe.</p></li></ol></section>
+  <section><h2>What I did</h2><p>Built the hardware, calibrated the sensors and built the dashboard.</p></section>
+  <section><h2>Tech used</h2><ul class="tags"><li>ESP32</li><li>ADS1115</li><li>pH, TDS and turbidity sensors</li><li>Web dashboard</li></ul></section>
+  <section><h2>Results</h2><ul class='ticks'><li>Entered for the Stockholm Junior Water Prize 2026</li></ul></section>
+  <section><h2>What I learned</h2><p>A cheap sensor is only useful after calibration. Most of the work was not wiring, it was proving that the numbers were trustworthy.</p></section>
+  
+  <nav class="pn" aria-label="More projects"><a href="gps-student-tracker.html">← Student GPS Belt Tracker</a><a href="../projects.html">All projects</a><a href="fixed-wing-aircraft.html">Fixed-wing aircraft →</a></nav>
+</article>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <nav aria-label="Footer"><a href="../index.html">Home</a><a href="../projects.html">Projects</a><a href="../achievements.html">Achievements</a><a href="../certificates.html">Certificates</a><a href="../learning.html">Learning</a></nav>
+    <p>© <span id="yr">2026</span> Izahben. Embedded systems and robotics engineer from Nigeria.</p>
+  </div>
+</footer>
+</body>
+</html>

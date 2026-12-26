@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fixed-wing aircraft | Izahben</title>
+<meta name="description" content="Two radio-controlled planes I designed and built myself, with my own radio system.">
+<meta property="og:title" content="Fixed-wing aircraft | Izahben">
+<meta property="og:description" content="Two radio-controlled planes I designed and built myself, with my own radio system.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#111111">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='18' font-weight='700' text-anchor='middle' fill='%23fff'%3EI%3C/text%3E%3C/svg%3E">
+<link rel="canonical" href="https://izahben.github.io/projects/fixed-wing-aircraft.html"><meta property="og:url" content="https://izahben.github.io/projects/fixed-wing-aircraft.html">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../assets/css/style.css">
+<script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="../index.html">Izahben</a>
+    <button class="burger" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span><span></span></button>
+    <nav id="nav" aria-label="Main"><a href="../index.html">Home</a><a href="../projects.html" aria-current="page">Projects</a><a href="../achievements.html">Achievements</a><a href="../certificates.html">Certificates</a><a href="../learning.html">Learning</a></nav>
+    <button class="theme" aria-label="Switch light or dark mode" title="Light / dark">◐</button>
+  </div>
+</header>
+<main id="main">
+<article class="wrap narrow proj">
+  <p class="crumb"><a href="../projects.html">← All projects</a></p>
+  <div class="proj-head"><svg class="ico huge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3L3 11l7 2 2 7 9-17z"/></svg><div>
+    <h1>Fixed-wing aircraft</h1>
+    <p><span class="status s-completed">Completed</span> <span class="status s-badge">Two aircraft built</span></p></div></div>
+  <section><h2>In one sentence</h2><p class="big">Two radio-controlled planes I designed and built myself, with my own radio system.</p></section>
+  <section><h2>The problem</h2><p>I want to understand how flight really works, so I chose to build aircraft from scratch instead of buying a ready-to-fly kit.</p></section>
+  <section><h2>How it works</h2><ol class="steps"><li><h3>Design the wing</h3><p>I generated printable <span class="term" tabindex="0" role="button" data-def="A famous, easy-to-build wing shape often used on model aircraft.">Clark Y</span> <span class="term" tabindex="0" role="button" data-def="The curved cross-section shape of a wing. It decides how much lift the wing makes.">airfoil</span> templates for a 150 mm <span class="term" tabindex="0" role="button" data-def="The distance from the front edge of a wing to its back edge.">chord</span> and tested modified profiles with my own target thicknesses.</p></li><li><h3>Build the airframe</h3><p>The planes are built from foam with a <span class="term" tabindex="0" role="button" data-def="A strong, efficient motor used in drones and model planes.">brushless motor</span> and an <span class="term" tabindex="0" role="button" data-def="Electronic Speed Controller. The part that controls how fast a drone or plane motor spins.">ESC</span> for power.</p></li><li><h3>Build the radio link</h3><p>I made my own transmitter and receiver. An ESP32-S3 sends commands and an Arduino Nano receives them using <span class="term" tabindex="0" role="button" data-def="A small, cheap radio chip for sending short messages between two devices.">NRF24L01</span> radio chips.</p></li><li><h3>Test safely</h3><p>I wrote USB <span class="term" tabindex="0" role="button" data-def="Human Interface Device. A way for a gadget to appear to a computer as a normal keyboard or game controller.">HID</span> gamepad firmware so the transmitter works as a controller in a flight simulator before I risk a real aircraft.</p></li></ol></section>
+  <section><h2>What I did</h2><p>Designed, built and tested everything.</p></section>
+  <section><h2>Tech used</h2><ul class="tags"><li>Clark Y airfoil</li><li>Brushless motor + ESC</li><li>ESP32-S3</li><li>Arduino Nano</li><li>NRF24L01+PA+LNA</li></ul></section>
+  <section><h2>Results</h2><ul class='ticks'><li>Two aircraft built</li></ul></section>
+  <section><h2>What I learned</h2><p>Printing a template at the wrong scale (22 cm instead of 15 cm) taught me to always check dimensions on paper before cutting. Silent failures in the radio code taught me to always report errors out loud.</p></section>
+  
+  <nav class="pn" aria-label="More projects"><a href="aquacheck.html">← AquaCheck</a><a href="../projects.html">All projects</a><a href="kobai.html">Kobai →</a></nav>
+</article>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <nav aria-label="Footer"><a href="../index.html">Home</a><a href="../projects.html">Projects</a><a href="../achievements.html">Achievements</a><a href="../certificates.html">Certificates</a><a href="../learning.html">Learning</a></nav>
+    <p>© <span id="yr">2026</span> Izahben. Embedded systems and robotics engineer from Nigeria.</p>
+  </div>
+</footer>
+</body>
+</html>

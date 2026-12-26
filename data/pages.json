@@ -1,0 +1,29 @@
+{
+  "achievements": [
+    {"title": "2nd place, World Robot Olympiad 2026 Nigeria", "when": "2026", "text": "Placed second in the Future Engineers category with the DEVLA self-driving robot car. Team project, I was lead engineer.", "project": "devla-robot"},
+    {"title": "1st place, Battle of the Bots 2.0 Nigeria", "when": "2026", "text": "Won first place and ₦1,000,000 with AgroPolyBot, a machine that turns cassava starch into biodegradable plastic. Team project, I was lead engineer.", "project": "agropolybot"},
+    {"title": "Entered the Stockholm Junior Water Prize 2026", "when": "2026", "text": "Entered AquaCheck, a low-cost water-quality tester that compares readings with WHO guidelines.", "project": "aquacheck"},
+    {"title": "FutureHacks submissions", "when": "", "text": "Submitted SafeSight AI (driver drowsiness detection) and SafeSpace CSI (Wi-Fi presence detection).", "project": "safesight-ai"},
+    {"title": "World Robot Olympiad 2025 International Final, Singapore", "when": "2025", "text": "Competed in the Future Innovators category at the international final.", "project": ""},
+    {"title": "Founded DEVLA Technologies", "when": "", "text": "Started DEVLA Technologies to build robots, IoT products and AI hardware, including the GAMMA board.", "project": "gamma"}
+  ],
+  "certs": [
+    {"id": "wro-2026-nigeria", "title": "WRO 2026 Nigeria, 2nd place", "issuer": "World Robot Olympiad Nigeria", "year": "2026", "group": "Competitions"},
+    {"id": "battle-of-the-bots", "title": "Battle of the Bots 2.0, 1st place", "issuer": "Battle of the Bots Nigeria", "year": "2026", "group": "Competitions"},
+    {"id": "wro-2025-singapore", "title": "WRO 2025 International Final, Participation", "issuer": "World Robot Olympiad", "year": "2025", "group": "Competitions"}
+  ],
+  "learning": [
+    {"area": "Electrical engineering", "level": "Learning", "why": "Everything I build depends on electricity. I want to understand power, circuits and safety deeply, not just copy diagrams.", "so_far": "Power systems for robots and solar-powered machines, and my own study notes on theory.", "next": "Deeper study of power electronics and machines.", "projects": ["spaar", "devla-robot"]},
+    {"area": "Electronics", "level": "Practising", "why": "Good electronics is what makes a project reliable instead of a pile of wires.", "so_far": "Designed a custom circuit board for GAMMA, and wired sensors, drivers and radios for many projects.", "next": "More custom boards and cleaner power design.", "projects": ["gamma", "aquacheck"]},
+    {"area": "Embedded systems", "level": "Building with it", "why": "Small chips run the world. Writing firmware that must be fast and never crash is a skill I want to master.", "so_far": "ESP32 and STM32 firmware for robots, sensors, aircraft and IoT.", "next": "Moving from Arduino-style C++ to standard C++.", "projects": ["devla-robot", "agropolybot"]},
+    {"area": "Internet of Things", "level": "Building with it", "why": "I want devices that connect, report and can be controlled safely from anywhere.", "so_far": "Dashboards, Wi-Fi and cellular tracking, and a voice-enabled board.", "next": "Cloud messaging and a unified platform for devices and AI.", "projects": ["gamma", "gps-student-tracker"]},
+    {"area": "Aviation and aerospace", "level": "Learning", "why": "Flight is the most demanding engineering test. A wing that is wrong falls out of the sky.", "so_far": "Two fixed-wing planes, a 40 cm Wi-Fi plane and my own radio system.", "next": "Flight control and stability for my own drone firmware.", "projects": ["fixed-wing-aircraft", "kobai", "drone-firmware"]},
+    {"area": "Artificial intelligence", "level": "Building with it", "why": "AI becomes truly useful when it runs on cheap hardware near the real problem.", "so_far": "Face analysis for driver safety, Wi-Fi sensing, and AI models running on ESP32 chips.", "next": "Voice AI with safe control of real devices.", "projects": ["safesight-ai", "on-device-ai", "gamma"]}
+  ],
+  "now": [
+    "Building GAMMA, the AI and IoT board.",
+    "Writing beginner-friendly drone flight firmware.",
+    "Moving from Arduino-style C++ to standard C++.",
+    "Improving the control of my small Wi-Fi plane."
+  ]
+}

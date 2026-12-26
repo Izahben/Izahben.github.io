@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Student GPS Belt Tracker | Izahben</title>
+<meta name="description" content="A belt that lets parents and schools see where a child is, built because of insecurity in Nigeria.">
+<meta property="og:title" content="Student GPS Belt Tracker | Izahben">
+<meta property="og:description" content="A belt that lets parents and schools see where a child is, built because of insecurity in Nigeria.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#111111">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='18' font-weight='700' text-anchor='middle' fill='%23fff'%3EI%3C/text%3E%3C/svg%3E">
+<link rel="canonical" href="https://izahben.github.io/projects/gps-student-tracker.html"><meta property="og:url" content="https://izahben.github.io/projects/gps-student-tracker.html">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../assets/css/style.css">
+<script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="../index.html">Izahben</a>
+    <button class="burger" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span><span></span></button>
+    <nav id="nav" aria-label="Main"><a href="../index.html">Home</a><a href="../projects.html" aria-current="page">Projects</a><a href="../achievements.html">Achievements</a><a href="../certificates.html">Certificates</a><a href="../learning.html">Learning</a></nav>
+    <button class="theme" aria-label="Switch light or dark mode" title="Light / dark">◐</button>
+  </div>
+</header>
+<main id="main">
+<article class="wrap narrow proj">
+  <p class="crumb"><a href="../projects.html">← All projects</a></p>
+  <div class="proj-head"><svg class="ico huge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.5 7-12a7 7 0 10-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><div>
+    <h1>Student GPS Belt Tracker</h1>
+    <p><span class="status s-prototype">Prototype</span> <span class="status s-badge">Built for student safety</span></p></div></div>
+  <section><h2>In one sentence</h2><p class="big">A belt that lets parents and schools see where a child is, built because of insecurity in Nigeria.</p></section>
+  <section><h2>The problem</h2><p>Insecurity in parts of Nigeria, including kidnappings, has made it dangerous for students to travel to and from school. Parents and schools need to know quickly where a student is. Existing tracking devices are expensive and often depend on Wi-Fi that does not exist in rural areas.</p></section>
+  <section><h2>How it works</h2><ol class="steps"><li><h3>The belt finds its position</h3><p>A <span class="term" tabindex="0" role="button" data-def="Satellite positioning. A GPS module works out exactly where it is on Earth.">GPS</span> module works out the student&#x27;s exact location.</p></li><li><h3>First idea: Wi-Fi</h3><p>My first design sent the location over <span class="term" tabindex="0" role="button" data-def="The wireless network used by phones and laptops.">Wi-Fi</span>. I realised that it would not work in rural areas where there is no Wi-Fi.</p></li><li><h3>Improved design: mobile network</h3><p>I added a <span class="term" tabindex="0" role="button" data-def="A small module that uses a mobile SIM card to send data over the phone network, so it works where there is no Wi-Fi.">SIM800L</span> module that uses a normal mobile SIM card, so the location can be sent from almost anywhere with phone coverage.</p></li><li><h3>Parents see the location</h3><p>The location arrives in real time so a parent or school can check it.</p></li></ol></section>
+  <section><h2>What I did</h2><p>Identified the problem, designed the system and fixed the connectivity gap.</p></section>
+  <section><h2>Tech used</h2><ul class="tags"><li>GPS module</li><li>SIM800L</li><li>Microcontroller</li><li>Wearable form</li></ul></section>
+  
+  <section><h2>What I learned</h2><p>Testing my own design honestly exposed the weakness. A technically neat solution is useless if it ignores where people actually live. The cellular version was a better answer to the real problem.</p></section>
+  
+  <nav class="pn" aria-label="More projects"><a href="on-device-ai.html">← AI on a tiny chip</a><a href="../projects.html">All projects</a><a href="aquacheck.html">AquaCheck →</a></nav>
+</article>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <nav aria-label="Footer"><a href="../index.html">Home</a><a href="../projects.html">Projects</a><a href="../achievements.html">Achievements</a><a href="../certificates.html">Certificates</a><a href="../learning.html">Learning</a></nav>
+    <p>© <span id="yr">2026</span> Izahben. Embedded systems and robotics engineer from Nigeria.</p>
+  </div>
+</footer>
+</body>
+</html>

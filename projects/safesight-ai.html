@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SafeSight AI | Izahben</title>
+<meta name="description" content="A car system that watches the driver&#x27;s face and warns when they are getting sleepy.">
+<meta property="og:title" content="SafeSight AI | Izahben">
+<meta property="og:description" content="A car system that watches the driver&#x27;s face and warns when they are getting sleepy.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#111111">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='18' font-weight='700' text-anchor='middle' fill='%23fff'%3EI%3C/text%3E%3C/svg%3E">
+<link rel="canonical" href="https://izahben.github.io/projects/safesight-ai.html"><meta property="og:url" content="https://izahben.github.io/projects/safesight-ai.html">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../assets/css/style.css">
+<script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="../index.html">Izahben</a>
+    <button class="burger" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span><span></span></button>
+    <nav id="nav" aria-label="Main"><a href="../index.html">Home</a><a href="../projects.html" aria-current="page">Projects</a><a href="../achievements.html">Achievements</a><a href="../certificates.html">Certificates</a><a href="../learning.html">Learning</a></nav>
+    <button class="theme" aria-label="Switch light or dark mode" title="Light / dark">◐</button>
+  </div>
+</header>
+<main id="main">
+<article class="wrap narrow proj">
+  <p class="crumb"><a href="../projects.html">← All projects</a></p>
+  <div class="proj-head"><svg class="ico huge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><div>
+    <h1>SafeSight AI</h1>
+    <p><span class="status s-completed">Completed</span> <span class="status s-badge">FutureHacks submission</span></p></div></div>
+  <section><h2>In one sentence</h2><p class="big">A car system that watches the driver&#x27;s face and warns when they are getting sleepy.</p></section>
+  <section><h2>The problem</h2><p>Drowsy driving causes serious road accidents, and ordinary non-self-driving cars have no protection against it. Many drivers, especially on long journeys, do not realise how tired they are until it is too late.</p></section>
+  <section><h2>How it works</h2><ol class="steps"><li><h3>A camera watches the driver</h3><p>A camera points at the driver&#x27;s face while the car is moving.</p></li><li><h3>The face is mapped</h3><p><span class="term" tabindex="0" role="button" data-def="A free tool from Google that finds faces, hands and bodies in camera pictures.">MediaPipe</span> finds the face and its key points, such as the eyes and mouth, many times per second.</p></li><li><h3>An AI judges alertness</h3><p>An <span class="term" tabindex="0" role="button" data-def="A program that has learned patterns from many examples and can then make decisions on new data.">AI model</span> studies how the face is changing and decides whether the driver looks drowsy.</p></li><li><h3>The car reacts</h3><p>If the driver seems drowsy, an <span class="term" tabindex="0" role="button" data-def="A tiny, cheap computer on a single chip with built-in Wi-Fi and Bluetooth. Used inside many smart gadgets.">ESP32</span> in the car triggers a warning to wake them up.</p></li></ol></section>
+  <section><h2>What I did</h2><p>Built the system and the hardware warning side.</p></section>
+  <section><h2>Tech used</h2><ul class="tags"><li>MediaPipe</li><li>AI model</li><li>ESP32</li><li>Camera</li></ul></section>
+  <section><h2>Results</h2><ul class='ticks'><li>Submitted to FutureHacks</li></ul></section>
+  <section><h2>What I learned</h2><p>A safety system must be fast and must not cry wolf. I learned to balance sensitivity against false alarms, because a driver who gets false warnings will switch the system off.</p></section>
+  
+  <nav class="pn" aria-label="More projects"><a href="spaar.html">← SPAAR</a><a href="../projects.html">All projects</a><a href="safespace-csi.html">SafeSpace CSI →</a></nav>
+</article>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <nav aria-label="Footer"><a href="../index.html">Home</a><a href="../projects.html">Projects</a><a href="../achievements.html">Achievements</a><a href="../certificates.html">Certificates</a><a href="../learning.html">Learning</a></nav>
+    <p>© <span id="yr">2026</span> Izahben. Embedded systems and robotics engineer from Nigeria.</p>
+  </div>
+</footer>
+</body>
+</html>
