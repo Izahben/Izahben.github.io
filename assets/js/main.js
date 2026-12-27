@@ -98,6 +98,46 @@
     lb.addEventListener("click", function (e) { if (e.target === lb || e.target.classList.contains("close")) lb.close(); });
   }
 
+  // visitor count: a random number per browser, no names and no location
+  var api = d.querySelector('meta[name="api"]'); api = api && api.content;
+  var skip = navigator.webdriver && !window.__countMe;
+  try { skip = skip || localStorage.getItem("noCount"); } catch (e) {}
+  if (api && !skip && !d.getElementById("dash")) {
+    var vid = "";
+    try { vid = localStorage.getItem("vid") || ""; } catch (e) {}
+    if (!vid) {
+      vid = Array.from(crypto.getRandomValues(new Uint8Array(12)), function (x) { return x.toString(16).padStart(2, "0"); }).join("");
+      try { localStorage.setItem("vid", vid); } catch (e) {}
+    }
+    var ref = "";
+    try { ref = d.referrer ? new URL(d.referrer).hostname : ""; if (ref === location.hostname) ref = "Inside the site"; } catch (e) {}
+    fetch(api, { method: "POST", keepalive: true, body: JSON.stringify({ action: "visit", visitor: vid, page: d.title.split(" | ")[0], from: ref, device: matchMedia("(max-width: 820px)").matches ? "Phone" : "Computer" }) }).catch(function () {});
+  }
+
+  // booking form
+  var bf = d.getElementById("book-form");
+  if (bf) {
+    var note = d.getElementById("book-msg"), sv = bf.elements.service, want = new URLSearchParams(location.search).get("service");
+    var t0 = new Date(); bf.elements.date.min = new Date(t0 - t0.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+    if (want && [].some.call(sv.options, function (o) { return o.value === want; })) sv.value = want;
+    d.querySelectorAll("[data-service]").forEach(function (a) { a.addEventListener("click", function () { sv.value = a.dataset.service; }); });
+    var mail = function (o) {
+      return "mailto:" + bf.dataset.email + "?subject=" + encodeURIComponent("Booking: " + sv.selectedOptions[0].text) + "&body=" + encodeURIComponent(
+        "Name: " + o.name + "\nEmail: " + o.email + "\nPhone: " + (o.phone || "-") + "\nService: " + sv.selectedOptions[0].text + "\nPreferred date: " + o.date + ", " + o.time + "\n\n" + o.details);
+    };
+    bf.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var o = { action: "book" }, b = bf.querySelector("[type=submit]"); new FormData(bf).forEach(function (v, k) { o[k] = v; });
+      if (!api) { location.href = mail(o); note.textContent = "Your email app should open with the request filled in. Press send there to finish."; return; }
+      b.disabled = true; note.textContent = "Sending...";
+      fetch(api, { method: "POST", body: JSON.stringify(o) }).then(function (r) { return r.json(); }).then(function (r) {
+        if (!r.ok) throw r; bf.reset(); note.textContent = "Request sent. I will reply by email to confirm the time.";
+      }).catch(function (r) {
+        note.textContent = (typeof r.error === "string" ? r.error : "That did not send.") + " "; var a = d.createElement("a"); a.href = mail(o); a.textContent = "Send it by email instead"; note.append(a);
+      }).then(function () { b.disabled = false; });
+    });
+  }
+
   // gentle reveal on scroll
   if ("IntersectionObserver" in window) {
     var io = new IntersectionObserver(function (es) {

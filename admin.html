@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard | Izahben</title>
+<meta name="description" content="Private page.">
+<meta property="og:title" content="Dashboard | Izahben">
+<meta property="og:description" content="Private page.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0b3b2e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b3b2e'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='18' font-weight='700' text-anchor='middle' fill='%23fff'%3EI%3C/text%3E%3C/svg%3E">
+<link rel="canonical" href="https://izahben.github.io/admin.html"><meta property="og:url" content="https://izahben.github.io/admin.html"><meta name="robots" content="noindex,nofollow"><script src="assets/js/admin.js?v=905d85f6" defer></script>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preload" href="assets/fonts/saira.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css?v=905d85f6">
+<script src="assets/js/main.js?v=905d85f6" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="index.html">Izahben</a>
+    <button class="burger" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span><span></span></button>
+    <nav id="nav" aria-label="Main"><a href="index.html">Home</a><a href="projects.html">Projects</a><a href="services.html">Services</a><a href="achievements.html">Achievements</a><a href="certificates.html">Certificates</a><a href="learning.html">Learning</a><a href="contact.html">Contact</a></nav>
+    <button class="theme" aria-label="Switch light or dark mode" title="Light / dark">◐</button>
+  </div>
+</header>
+<main id="main">
+<div class="wrap admin"><h1>Dashboard</h1>
+<div id="setup" hidden><p>The dashboard is not connected yet. Follow the steps in <code>backend/SETUP.md</code>, then put the web app address in <code>data/site.json</code>.</p></div>
+<form id="login" class="form"><label>Secret key<input type="password" id="key" required autocomplete="current-password"></label>
+<label class="opt"><input type="checkbox" id="keep"> Stay signed in on this device</label>
+<button class="btn primary" type="submit">Open dashboard</button><p id="l-msg" role="status"></p></form>
+<div id="dash" hidden>
+<div class="a-bar"><button class="chip-btn" id="refresh">Refresh</button><a class="chip-btn" id="sheet" target="_blank" rel="noopener">Open the Google Sheet</a><button class="chip-btn" id="out">Sign out</button><span id="a-msg" role="status"></span></div>
+<div class="tiles" id="tiles"></div>
+<section><h2>Bookings</h2><div class="filters" id="bk-f" role="group" aria-label="Filter bookings"></div><div id="bk"></div></section>
+<section><h2>Visitors per day, last 30 days</h2>
+<div class="plot"><div class="y"><span id="y-top"></span><span id="y-mid"></span><span>0</span></div><div class="bars" id="bars"></div></div>
+<div class="x"><span id="x-a"></span><span id="x-b"></span><span>Today</span></div><p id="bar-tip" class="bar-tip"></p>
+<details><summary>Show as a table</summary><table><thead><tr><th>Day</th><th>Visitors</th><th>Page views</th></tr></thead><tbody id="day-rows"></tbody></table></details></section>
+<div class="tops"><section><h2>Top pages</h2><ul class="top-l" id="t-pages"></ul></section><section><h2>Where they come from</h2><ul class="top-l" id="t-from"></ul></section><section><h2>Devices</h2><ul class="top-l" id="t-dev"></ul></section></div>
+<p class="tech">Top lists count page views in the last 30 days. A visitor is one browser, so the same person on a phone and a laptop counts twice.</p>
+</div><script type="application/json" id="svc-names">{"pcb": "PCB design", "consulting": "Electrical and electronics consultation", "wiring": "Electrical wiring for buildings", "projects": "Hardware project development", "other": "Something else"}</script></div>
+</main>
+<footer class="foot pcb">
+  <div class="wrap">
+    <nav aria-label="Footer"><a href="index.html">Home</a><a href="projects.html">Projects</a><a href="services.html">Services</a><a href="achievements.html">Achievements</a><a href="certificates.html">Certificates</a><a href="learning.html">Learning</a><a href="contact.html">Contact</a></nav>
+    <p>© <span id="yr">2026</span> Izahben. Embedded systems and robotics engineer from Nigeria.</p>
+  </div>
+</footer>
+</body>
+</html>

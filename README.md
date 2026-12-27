@@ -36,3 +36,8 @@ Compress images first (WebP or JPG, under 200 KB each).
 - `featured` in `data/site.json` picks the projects shown on the Home page.
 - `demos` picks the Home page demo tabs, and `board` picks the six projects wired to the chip.
 - A photo at `assets/img/profile.jpg` appears inside the chip.
+
+## Services, bookings and dashboard
+- `services` in `data/site.json` holds what you offer. The form is on `services.html`.
+- `admin.html` is the private dashboard. Setup steps are in `backend/SETUP.md`.
+- Until `backend` is set, the booking form opens the visitor's email app instead, and visits are not counted.

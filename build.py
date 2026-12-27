@@ -25,6 +25,9 @@ ICONS = {
     "plane": '<path d="M21 3L3 11l7 2 2 7 9-17z"/>',
     "board": '<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h4M7 14h2M15 10h2M15 14h2"/>',
     "drone": '<circle cx="5" cy="5" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M7 7l2 2M17 7l-2 2M7 17l2-2M17 17l-2-2"/>',
+    "plug": '<path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 01-12 0zM12 17v4"/>',
+    "talk": '<path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8 9h8M8 12h5"/>',
+    "tools": '<path d="M14.5 6.5a4 4 0 015-3.5l-2.5 2.5 1.5 1.5L21 4.5a4 4 0 01-5.5 5L7 18a2.1 2.1 0 01-3-3l8.5-8.5"/>',
     "code": '<path d="M8 8l-5 4 5 4M16 8l5 4-5 4M14 5l-4 14"/>',
 }
 
@@ -57,7 +60,7 @@ C = SITE["contact"]
 HAS_CONTACT = any(C.values())
 if not HAS_CONTACT:
     WARN.append("site.json contact is empty: Contact page and nav button were NOT generated")
-NAV = [("index.html", "Home"), ("projects.html", "Projects"), ("achievements.html", "Achievements"),
+NAV = [("index.html", "Home"), ("projects.html", "Projects"), ("services.html", "Services"), ("achievements.html", "Achievements"),
        ("certificates.html", "Certificates"), ("learning.html", "Learning")]
 if HAS_CONTACT:
     NAV.append(("contact.html", "Contact"))
@@ -79,6 +82,7 @@ def page(fname, title, desc, body, depth=0, active=None, extra_head=""):
     body = re.sub(r'^<section class="(wrap[^"]*)">\s*(<h1>.*?</h1>\s*<p class="lead">.*?</p>)',
                   r'<div class="pcb phead"><div class="\1">\2</div></div><section class="\1">', body, count=1, flags=re.S)
     demo_js = f'<script src="{p}assets/js/demos.js?v={VER}" defer></script>' if 'class="demo"' in body else ""
+    api = f'<meta name="api" content="{escape(SITE["backend"], quote=True)}">' if SITE["backend"] else ""
     foot = "".join(f'<a href="{p}{h}">{t}</a>' for h, t in NAV)
     full_title = f"{title} | {NAME}" if title != NAME else f"{NAME} | {SITE['tagline']}"
     return f"""<!doctype html>
@@ -93,7 +97,7 @@ def page(fname, title, desc, body, depth=0, active=None, extra_head=""):
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#0b3b2e">
 <link rel="icon" href="{FAV}">
-{seo}{extra_head}
+{seo}{api}{extra_head}
 <script>try{{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}}catch(e){{}}</script>
 <link rel="preload" href="{p}assets/fonts/saira.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{p}assets/css/style.css?v={VER}">
@@ -205,7 +209,7 @@ def home():
         WARN.append("no assets/img/profile.jpg: Home page shows no photo")
     chips = "".join(f"<li>{escape(c)}</li>" for c in SITE["chips"])
     bio = "".join(f"<p>{escape(b)}</p>" for b in SITE["bio"])
-    btns = btn("projects.html", "See my projects", "primary") + btn("achievements.html", "See my achievements")
+    btns = btn("services.html#book", "Book an appointment", "primary") + btn("projects.html", "See my projects")
     if HAS_CONTACT:
         btns += btn("contact.html", "Contact me")
     tabs = panels = ""
@@ -213,9 +217,11 @@ def home():
         tabs += f'<button role="tab" id="t-{slug}" aria-controls="p-{slug}">{escape(label)}</button>'
         panels += (f'<div role="tabpanel" id="p-{slug}" aria-labelledby="t-{slug}"><p>{escape(text)} '
                    f'<a href="projects/{slug}.html">How the real one works</a></p>{DEMOS[slug][2]}</div>')
+    offers = "".join(f'<a class="offer" href="services.html?service={v["id"]}#book"><span class="tile">{icon(v["icon"])}</span><span><strong>{escape(v["name"])}</strong>{escape(v["short"])}</span></a>' for v in SITE["services"])
     featured = "".join(card(p) for p in PROJ["projects"] if p["slug"] in SITE["featured"])
     body = f"""<section class="pcb"><div class="wrap hero">
   <div class="hero-text">
+    <p class="open-work">Open to work</p>
     <p class="eyebrow">Hello, I am</p>
     <h1>{escape(NAME)}</h1>
     <p class="lead">{escape(SITE['tagline'])}</p>
@@ -229,6 +235,11 @@ def home():
   <h2>Try my projects</h2>
   <div class="tabs" role="tablist" aria-label="Project demos" hidden>{tabs}</div>
   {panels}
+</section>
+<section class="wrap block">
+  <h2>What I can do for you</h2>
+  <div class="offers">{offers}</div>
+  <div class="actions">{btn("services.html", "See services and book")}</div>
 </section>
 <section class="wrap block">
   <h2>Start with these projects</h2>
@@ -395,12 +406,66 @@ def learning():
     write("learning.html", page("learning.html", "Learning",
         f"Fields {NAME} is learning: electronics, embedded systems, IoT, aviation and AI.", body, active="learning.html"))
 
+# ---------------- Services + booking ----------------
+def services():
+    names = {p["slug"]: p["name"] for p in PROJ["projects"]}
+    cards = ""
+    for v in SITE["services"]:
+        pts = "".join(f"<li>{escape(x)}</li>" for x in v["points"])
+        rel = "".join(f'<a class="pill" href="projects/{s}.html">{escape(names[s])}</a>' for s in v["projects"])
+        rel = f'<p class="pills"><span class="tech">Related work</span>{rel}</p>' if rel else ""
+        cards += f"""<article class="svc" id="{v['id']}"><span class="tile">{icon(v['icon'])}</span><div><h2>{escape(v['name'])}</h2>
+<p>{escape(v['text'])}</p><ul class="ticks">{pts}</ul>{rel}</div><a class="btn" href="#book" data-service="{v['id']}">Book this</a></article>"""
+    opts = "".join(f'<option value="{v["id"]}">{escape(v["name"])}</option>' for v in SITE["services"]) + '<option value="other">Something else</option>'
+    mail = escape(C["email"], quote=True)
+    body = f"""<section class="wrap"><h1>Services</h1>
+<p class="lead">I am open to work with companies, schools and individuals. Prices are negotiable, so tell me what you need and your budget.</p>
+<div class="svcs">{cards}</div></section>
+<section class="band" id="book"><div class="wrap narrow">
+<h2>Book an appointment</h2>
+<p>Pick a day that suits you. I will reply by email to confirm the time. You can also write to me at <a href="mailto:{mail}">{mail}</a>.</p>
+<form class="form book" id="book-form" data-email="{mail}">
+<label>Your name<input name="name" required maxlength="80" autocomplete="name"></label>
+<label>Email<input type="email" name="email" required maxlength="120" autocomplete="email"></label>
+<label>Phone or WhatsApp (optional)<input type="tel" name="phone" maxlength="30" autocomplete="tel"></label>
+<label>Service<select name="service" required>{opts}</select></label>
+<label>Preferred date<input type="date" name="date" required></label>
+<label>Time of day (Nigeria)<select name="time" required><option>Morning</option><option>Afternoon</option><option>Evening</option></select></label>
+<label class="full">What do you need?<textarea name="details" rows="5" required maxlength="2000"></textarea></label>
+<label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+<div class="full"><button class="btn primary" type="submit">Send booking request</button>
+<p id="book-msg" role="status"></p><p class="tech">Your details are only used to reply to you.</p></div></form></div></section>"""
+    write("services.html", page("services.html", "Services",
+        f"PCB design, electronics consultation, building wiring and hardware project development by {NAME}.", body, active="services.html"))
+
+# ---------------- Admin (needs the secret key, not in the menu) ----------------
+def admin():
+    names = json.dumps({**{v["id"]: v["name"] for v in SITE["services"]}, "other": "Something else"}).replace("<", "\\u003c")
+    body = f"""<div class="wrap admin"><h1>Dashboard</h1>
+<div id="setup" hidden><p>The dashboard is not connected yet. Follow the steps in <code>backend/SETUP.md</code>, then put the web app address in <code>data/site.json</code>.</p></div>
+<form id="login" class="form"><label>Secret key<input type="password" id="key" required autocomplete="current-password"></label>
+<label class="opt"><input type="checkbox" id="keep"> Stay signed in on this device</label>
+<button class="btn primary" type="submit">Open dashboard</button><p id="l-msg" role="status"></p></form>
+<div id="dash" hidden>
+<div class="a-bar"><button class="chip-btn" id="refresh">Refresh</button><a class="chip-btn" id="sheet" target="_blank" rel="noopener">Open the Google Sheet</a><button class="chip-btn" id="out">Sign out</button><span id="a-msg" role="status"></span></div>
+<div class="tiles" id="tiles"></div>
+<section><h2>Bookings</h2><div class="filters" id="bk-f" role="group" aria-label="Filter bookings"></div><div id="bk"></div></section>
+<section><h2>Visitors per day, last 30 days</h2>
+<div class="plot"><div class="y"><span id="y-top"></span><span id="y-mid"></span><span>0</span></div><div class="bars" id="bars"></div></div>
+<div class="x"><span id="x-a"></span><span id="x-b"></span><span>Today</span></div><p id="bar-tip" class="bar-tip"></p>
+<details><summary>Show as a table</summary><table><thead><tr><th>Day</th><th>Visitors</th><th>Page views</th></tr></thead><tbody id="day-rows"></tbody></table></details></section>
+<div class="tops"><section><h2>Top pages</h2><ul class="top-l" id="t-pages"></ul></section><section><h2>Where they come from</h2><ul class="top-l" id="t-from"></ul></section><section><h2>Devices</h2><ul class="top-l" id="t-dev"></ul></section></div>
+<p class="tech">Top lists count page views in the last 30 days. A visitor is one browser, so the same person on a phone and a laptop counts twice.</p>
+</div><script type="application/json" id="svc-names">{names}</script></div>"""
+    write("admin.html", page("admin.html", "Dashboard", "Private page.", body,
+        extra_head=f'<meta name="robots" content="noindex,nofollow"><script src="assets/js/admin.js?v={VER}" defer></script>'))
+
 # ---------------- Contact ----------------
 def contact():
     if not HAS_CONTACT:
         return
-    rows = ""
-    if C["email"]: rows += btn(f"mailto:{escape(C['email'], quote=True)}", "Email me", "primary")
+    rows = btn("services.html#book", "Book an appointment", "primary")
+    if C["email"]: rows += btn(f"mailto:{escape(C['email'], quote=True)}", "Email me")
     for key, label in (("github", "GitHub"), ("linkedin", "LinkedIn"), ("instagram", "Instagram")):
         if C[key]: rows += btn(escape(C[key], quote=True), label)
     if C["whatsapp"]: rows += btn(f"https://wa.me/{re.sub(r'[^0-9]', '', C['whatsapp'])}", "WhatsApp")
@@ -423,7 +488,7 @@ def notfound():
 <div class="actions"><a class="btn primary" href="/index.html">Go home</a></div></section>"""
     write("404.html", page("404.html", "Page not found", "Page not found.", body))
 
-home(); projects(); achievements(); certs(); learning(); contact(); notfound()
+home(); projects(); achievements(); certs(); learning(); services(); admin(); contact(); notfound()
 print(f"Built {len(list(ROOT.rglob('*.html')))} pages.")
 for w in sorted(set(WARN)):
     print("WARNING:", w)

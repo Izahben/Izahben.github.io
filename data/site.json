@@ -51,5 +51,62 @@
       "Wi-Fi people sensor",
       "Add people to the room and watch how they change the Wi-Fi signal. No camera needed."
     ]
+  ],
+  "backend": "",
+  "services": [
+    {
+      "id": "pcb",
+      "name": "PCB design",
+      "icon": "board",
+      "short": "Custom circuit boards for companies and products.",
+      "text": "I design custom circuit boards for companies, products and prototypes.",
+      "points": [
+        "Circuit diagram and board layout",
+        "New designs, or changes to a board you already have"
+      ],
+      "projects": [
+        "gamma"
+      ]
+    },
+    {
+      "id": "consulting",
+      "name": "Electrical and electronics consultation",
+      "icon": "talk",
+      "short": "Advice before you build, buy or repair.",
+      "text": "Talk through your electrical or electronics problem with me before you spend money on it.",
+      "points": [
+        "Choosing parts and planning a system",
+        "Finding out why something is not working"
+      ],
+      "projects": []
+    },
+    {
+      "id": "wiring",
+      "name": "Electrical wiring for buildings",
+      "icon": "plug",
+      "short": "Wiring for homes and other buildings.",
+      "text": "I do electrical wiring for buildings. Tell me the location, the size of the building and the stage it is at.",
+      "points": [
+        "New wiring",
+        "Changes to existing wiring"
+      ],
+      "projects": []
+    },
+    {
+      "id": "projects",
+      "name": "Hardware project development",
+      "icon": "tools",
+      "short": "Help for schools and people with an idea to build.",
+      "text": "I help schools and individuals turn a hardware idea into a working project.",
+      "points": [
+        "School and personal projects",
+        "Electronics, code and assembly"
+      ],
+      "projects": [
+        "devla-robot",
+        "agropolybot",
+        "aquacheck"
+      ]
+    }
   ]
 }
