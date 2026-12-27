@@ -52,7 +52,7 @@
       "Add people to the room and watch how they change the Wi-Fi signal. No camera needed."
     ]
   ],
-  "backend": "",
+  "backend": "https://script.google.com/macros/s/AKfycbwh09Z2QhTkzmnDhi46OKYo_GjEObeVKjKvaNWqRQB0gW9Ks0FNCodol4Qt7pK3Mer6/exec",
   "services": [
     {
       "id": "pcb",
