@@ -186,6 +186,7 @@ def board(photo):
     names = {p["slug"]: p for p in PROJ["projects"]}
     spots = [(52, 52, "M178 158H128L92 122V52"), (52, 200, "M178 200H52"), (52, 348, "M178 242H128L92 278V348"),
              (408, 52, "M282 158H332L368 122V52"), (408, 200, "M282 200H408"), (408, 348, "M282 242H332L368 278V348")]
+    g = 32 if photo else 0  # a bigger chip when it holds a photo
     traces = nodes = ""
     for k, (slug, (x, y, path)) in enumerate(zip(SITE["board"], spots)):
         pr = names[slug]
@@ -194,11 +195,13 @@ def board(photo):
         nodes += (f'<a href="projects/{slug}.html"><rect class="hit" x="{x-52}" y="{y-34}" width="104" height="88" rx="8"/><circle class="pad" cx="{x}" cy="{y}" r="29"/>'
                   f'<svg x="{x-16}" y="{y-16}" width="32" height="32" viewBox="0 0 24 24" class="bi">{ICONS[pr["icon"]]}</svg>'
                   f'<text x="{x}" y="{y+48}">{escape(pr["name"])}</text></a>')
-    pins = "".join(f'<rect class="pin" x="{168 + i * 18 + 6}" y="{y}" width="8" height="12"/>' for i in range(7) for y in (130, 258))
-    pins += "".join(f'<rect class="pin" x="{x}" y="{154 + i * 14}" width="12" height="7"/>' for i in range(7) for x in (160, 288))
-    inner = (f'<image href="assets/img/{photo}" x="176" y="146" width="108" height="108" preserveAspectRatio="xMidYMid slice"/>' if photo else
+    a, b, size = 170 - g, 140 - g, 120 + 2 * g  # left edge, top edge, width of the chip
+    n = 11 if photo else 7
+    pins = "".join(f'<rect class="pin" x="{230 + (i - n // 2) * 16 - 4}" y="{y}" width="8" height="12"/>' for i in range(n) for y in (b - 10, b + size - 2))
+    pins += "".join(f'<rect class="pin" x="{x}" y="{200 + (i - n // 2) * 14 - 3.5}" width="12" height="7"/>' for i in range(n) for x in (a - 10, a + size - 2))
+    inner = (f'<image href="assets/img/{photo}" x="{a + 7}" y="{b + 7}" width="{size - 14}" height="{size - 14}" preserveAspectRatio="xMidYMid slice"><title>{escape(NAME)}</title></image>' if photo else
              f'<circle cx="184" cy="154" r="4" class="dot"/><text class="chipname" x="230" y="205">{escape(NAME)}</text>')
-    return f'<svg class="board" viewBox="-14 0 488 410" role="group" aria-label="A circuit board linking to my projects">{traces}{pins}<rect class="chip" x="170" y="140" width="120" height="120" rx="6"/>{inner}{nodes}</svg>'
+    return f'<svg class="board" viewBox="-14 0 488 410" role="group" aria-label="A circuit board linking to my projects">{traces}{pins}<rect class="chip" x="{a}" y="{b}" width="{size}" height="{size}" rx="6"/>{inner}{nodes}</svg>'
 
 def home():
     photo = ""
