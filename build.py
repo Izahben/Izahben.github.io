@@ -60,7 +60,7 @@ C = SITE["contact"]
 HAS_CONTACT = any(C.values())
 if not HAS_CONTACT:
     WARN.append("site.json contact is empty: Contact page and nav button were NOT generated")
-NAV = [("index.html", "Home"), ("projects.html", "Projects"), ("services.html", "Services"), ("achievements.html", "Achievements"),
+NAV = [("index.html", "Home"), ("about.html", "About me"), ("projects.html", "Projects"), ("services.html", "Services"), ("achievements.html", "Achievements"),
        ("certificates.html", "Certificates"), ("learning.html", "Learning")]
 if HAS_CONTACT:
     NAV.append(("contact.html", "Contact"))
@@ -181,12 +181,11 @@ DEMOS = {"devla-robot": ("Drive it yourself", "Add red and green pillars and wat
          "safesight-ai": ("Test the driver", "Choose how sleepy the driver is and see when the car reacts.", DEMO_SIGHT)}
 
 # ---------------- Home ----------------
-def board(photo):
+def board():
     """The circuit board on the Home page: a chip wired to six projects."""
     names = {p["slug"]: p for p in PROJ["projects"]}
     spots = [(52, 52, "M178 158H128L92 122V52"), (52, 200, "M178 200H52"), (52, 348, "M178 242H128L92 278V348"),
              (408, 52, "M282 158H332L368 122V52"), (408, 200, "M282 200H408"), (408, 348, "M282 242H332L368 278V348")]
-    g = 32 if photo else 0  # a bigger chip when it holds a photo
     traces = nodes = ""
     for k, (slug, (x, y, path)) in enumerate(zip(SITE["board"], spots)):
         pr = names[slug]
@@ -195,21 +194,12 @@ def board(photo):
         nodes += (f'<a href="projects/{slug}.html"><rect class="hit" x="{x-52}" y="{y-34}" width="104" height="88" rx="8"/><circle class="pad" cx="{x}" cy="{y}" r="29"/>'
                   f'<svg x="{x-16}" y="{y-16}" width="32" height="32" viewBox="0 0 24 24" class="bi">{ICONS[pr["icon"]]}</svg>'
                   f'<text x="{x}" y="{y+48}">{escape(pr["name"])}</text></a>')
-    a, b, size = 170 - g, 140 - g, 120 + 2 * g  # left edge, top edge, width of the chip
-    n = 11 if photo else 7
-    pins = "".join(f'<rect class="pin" x="{230 + (i - n // 2) * 16 - 4}" y="{y}" width="8" height="12"/>' for i in range(n) for y in (b - 10, b + size - 2))
-    pins += "".join(f'<rect class="pin" x="{x}" y="{200 + (i - n // 2) * 14 - 3.5}" width="12" height="7"/>' for i in range(n) for x in (a - 10, a + size - 2))
-    inner = (f'<image href="assets/img/{photo}" x="{a + 7}" y="{b + 7}" width="{size - 14}" height="{size - 14}" preserveAspectRatio="xMidYMid slice"><title>{escape(NAME)}</title></image>' if photo else
-             f'<circle cx="184" cy="154" r="4" class="dot"/><text class="chipname" x="230" y="205">{escape(NAME)}</text>')
-    return f'<svg class="board" viewBox="-14 0 488 410" role="group" aria-label="A circuit board linking to my projects">{traces}{pins}<rect class="chip" x="{a}" y="{b}" width="{size}" height="{size}" rx="6"/>{inner}{nodes}</svg>'
+    pins = "".join(f'<rect class="pin" x="{230 + (i - 3) * 16 - 4}" y="{y}" width="8" height="12"/>' for i in range(7) for y in (130, 258))
+    pins += "".join(f'<rect class="pin" x="{x}" y="{200 + (i - 3) * 14 - 3.5}" width="12" height="7"/>' for i in range(7) for x in (160, 288))
+    inner = f'<circle cx="184" cy="154" r="4" class="dot"/><text class="chipname" x="230" y="208">{escape(NAME)}</text>'
+    return f'<svg class="board" viewBox="-14 0 488 410" role="group" aria-label="A circuit board linking to my projects">{traces}{pins}<rect class="chip" x="170" y="140" width="120" height="120" rx="6"/>{inner}{nodes}</svg>'
 
 def home():
-    photo = ""
-    pf = find_files("img", "profile")
-    if pf:
-        photo = pf[0]
-    else:
-        WARN.append("no assets/img/profile.jpg: Home page shows no photo")
     chips = "".join(f"<li>{escape(c)}</li>" for c in SITE["chips"])
     bio = "".join(f"<p>{escape(b)}</p>" for b in SITE["bio"])
     btns = btn("services.html#book", "Book an appointment", "primary") + btn("projects.html", "See my projects")
@@ -232,7 +222,7 @@ def home():
     <ul class="chips" aria-label="Highlights">{chips}</ul>
     <div class="actions">{btns}</div>
   </div>
-  {board(photo)}
+  {board()}
 </div></section>
 <section class="wrap block">
   <h2>Try my projects</h2>
@@ -252,6 +242,7 @@ def home():
 <section class="band"><div class="wrap narrow">
   <h2>My aim</h2>
   <p class="big">{escape(SITE['aim'])}</p>
+  <div class="actions">{btn("about.html", "Read my story")}</div>
 </div></section>"""
     write("index.html", page("index.html", NAME, SITE["description"], body, active="index.html"))
 
@@ -409,6 +400,27 @@ def learning():
     write("learning.html", page("learning.html", "Learning",
         f"Fields {NAME} is learning: electronics, embedded systems, IoT, aviation and AI.", body, active="learning.html"))
 
+# ---------------- About me ----------------
+def about():
+    A = SITE["about"]
+    pf = find_files("img", "profile")
+    if not pf:
+        WARN.append("no assets/img/profile.jpg: About page shows no photo")
+    pic = f'<img class="me" src="assets/img/{pf[0]}" width="640" height="640" alt="Portrait of {escape(NAME, quote=True)}">' if pf else ""
+    names = {p["slug"]: p["name"] for p in PROJ["projects"]}
+    story = "".join(f"<h2>{escape(x['title'])}</h2>" + "".join(f"<p>{escape(t)}</p>" for t in x["text"]) for x in A["story"])
+    rules = "".join(f'<li><h3>{escape(x["title"])}</h3><p>{escape(x["text"])} <a href="projects/{x["project"]}.html">From {escape(names[x["project"]])}</a></p></li>' for x in A["lessons"])
+    now = "".join(f"<li>{escape(x)}</li>" for x in PAGES["now"])
+    body = f"""<section class="wrap"><h1>About me</h1>
+<p class="lead">{escape(A['lead'])}</p>
+<div class="about"><div class="me-col">{pic}<p><strong>{escape(NAME)}</strong><br>{escape(SITE['tagline'])}</p>
+{btn("services.html#book", "Work with me", "primary")}</div>
+<div class="story">{story}</div></div></section>
+<section class="band"><div class="wrap"><h2>What building has taught me</h2><ul class="lessons">{rules}</ul></div></section>
+<section class="wrap block"><h2>What I am working on now</h2><ul class="ticks">{now}</ul>
+<div class="actions">{btn("projects.html", "See my projects")}{btn("achievements.html", "See my achievements")}</div></section>"""
+    write("about.html", page("about.html", "About me", f"The story of {NAME}, {SITE['tagline'][0].lower() + SITE['tagline'][1:]}.", body, active="about.html"))
+
 # ---------------- Services + booking ----------------
 def services():
     names = {p["slug"]: p["name"] for p in PROJ["projects"]}
@@ -491,7 +503,7 @@ def notfound():
 <div class="actions"><a class="btn primary" href="/index.html">Go home</a></div></section>"""
     write("404.html", page("404.html", "Page not found", "Page not found.", body))
 
-home(); projects(); achievements(); certs(); learning(); services(); admin(); contact(); notfound()
+home(); about(); projects(); achievements(); certs(); learning(); services(); admin(); contact(); notfound()
 print(f"Built {len(list(ROOT.rglob('*.html')))} pages.")
 for w in sorted(set(WARN)):
     print("WARNING:", w)

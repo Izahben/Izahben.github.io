@@ -35,7 +35,7 @@ Compress images first (WebP or JPG, under 200 KB each).
 - Demos live in `assets/js/demos.js`. `DEMOS` in `build.py` says which project page shows which demo.
 - `featured` in `data/site.json` picks the projects shown on the Home page.
 - `demos` picks the Home page demo tabs, and `board` picks the six projects wired to the chip.
-- A photo at `assets/img/profile.jpg` appears inside the chip.
+- The photo at `assets/img/profile.jpg` appears on the About me page. Its text is `about` in `data/site.json`.
 
 ## Services, bookings and dashboard
 - `services` in `data/site.json` holds what you offer. The form is on `services.html`.

@@ -108,5 +108,47 @@
         "aquacheck"
       ]
     }
-  ]
+  ],
+  "about": {
+    "lead": "I build robots, smart devices and small aircraft that solve real problems.",
+    "story": [
+      {
+        "title": "Why I build",
+        "text": [
+          "I start with problems I can see around me: a driver falling asleep on a long journey, a farmer with too much work, a child walking home in an unsafe area.",
+          "Then I ask what a small, low-cost computer could do about it. That question is behind almost everything on this site."
+        ]
+      },
+      {
+        "title": "From Singapore to first place",
+        "text": [
+          "In 2025 I competed at the World Robot Olympiad International Final in Singapore, in the Future Innovators category.",
+          "In 2026 I was lead engineer on two teams. DEVLA, our self-driving robot car, took 2nd place at WRO Nigeria. AgroPolyBot, a machine that turns cassava starch into biodegradable plastic, won Battle of the Bots 2.0 and ₦1,000,000."
+        ]
+      },
+      {
+        "title": "DEVLA Technologies",
+        "text": [
+          "I founded DEVLA Technologies to build robots, IoT products and AI hardware. Our main project now is GAMMA, a voice-enabled board that connects real devices to AI."
+        ]
+      }
+    ],
+    "lessons": [
+      {
+        "title": "Know when to change course",
+        "text": "My robot's first chip kept fighting its own timers, so I moved the whole design to a new one. It saved weeks.",
+        "project": "devla-robot"
+      },
+      {
+        "title": "Reliability wins",
+        "text": "Competition projects fail on reliability, not ideas. I test the full cycle many times.",
+        "project": "agropolybot"
+      },
+      {
+        "title": "Check before you cut",
+        "text": "I once printed a wing template at 22 cm instead of 15 cm. Now I always check the size on paper first.",
+        "project": "fixed-wing-aircraft"
+      }
+    ]
+  }
 }
